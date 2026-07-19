@@ -95,6 +95,13 @@ const customAxesFeatures = [
   { icon: Globe, title: 'Regulatory Segment Reporting', desc: 'Automatically produce IFRS 8 segment disclosures from your custom axes configuration, including required reconciliations.' },
 ]
 
+const scaleCapabilities = [
+  { entities: '10 Entities', status: 'Fully Ready', color: 'text-emerald-400' },
+  { entities: '100 Entities', status: 'Ready with Minor Degradation', color: 'text-sea-400' },
+  { entities: '1,000 Entities', status: 'Optimized Performance', color: 'text-blue-400' },
+  { entities: '10,000+ Entities', status: 'Enterprise Architecture', color: 'text-violet-400' },
+]
+
 export default function WhoWeServe() {
   return (
     <div className="pt-28 pb-24">
