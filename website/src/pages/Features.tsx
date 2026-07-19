@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
+import InteractiveTile from '../components/InteractiveTile'
 
 const featureCategories = [
   {
@@ -127,7 +128,7 @@ export default function Features() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {category.features.map((feature, i) => (
                   <AnimatedSection key={feature.name} delay={i * 0.05}>
-                    <div className="glass-card rounded-2xl p-6 h-full group">
+                    <InteractiveTile className="glass-card rounded-2xl p-6 h-full group" glowColor="rgba(20, 184, 158, 0.1)">
                       <div className="flex items-start gap-4">
                         <div className="w-10 h-10 rounded-lg bg-sea-400/10 flex items-center justify-center flex-shrink-0 group-hover:bg-sea-400/20 transition-colors">
                           <feature.icon className="w-5 h-5 text-sea-400" />
@@ -137,7 +138,7 @@ export default function Features() {
                           <p className="text-sm text-gray-400 leading-relaxed">{feature.details}</p>
                         </div>
                       </div>
-                    </div>
+                    </InteractiveTile>
                   </AnimatedSection>
                 ))}
               </div>
@@ -147,7 +148,7 @@ export default function Features() {
 
         {/* CTA */}
         <AnimatedSection className="mt-24">
-          <div className="glass-card rounded-3xl p-12 text-center glow-border">
+          <InteractiveTile className="glass-card rounded-3xl p-12 text-center glow-border" glowColor="rgba(20, 184, 158, 0.15)">
             <h2 className="text-3xl font-bold text-white mb-4">See It In Action</h2>
             <p className="text-gray-400 mb-8 max-w-lg mx-auto">
               Experience how these features work together in a personalized demo.
@@ -155,7 +156,7 @@ export default function Features() {
             <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
               Request a Demo <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </InteractiveTile>
         </AnimatedSection>
       </div>
     </div>

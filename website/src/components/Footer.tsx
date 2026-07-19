@@ -38,8 +38,8 @@ export default function Footer() {
                 <Zap className="w-5 h-5 text-white" />
               </div>
               <div>
-                <span className="text-lg font-bold text-white">All in One</span>
-                <span className="text-lg font-light text-sea-400 ml-1">Company</span>
+                <span className="text-lg font-bold text-white">IFRS</span>
+                <span className="text-lg font-light text-sea-400 ml-1">Tool</span>
               </div>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-sm">
@@ -53,11 +53,11 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2.5 text-gray-400 text-sm">
                 <Globe className="w-4 h-4 text-sea-400" />
-                <a href="https://firstool.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-sea-400 transition-colors">firstool.vercel.app</a>
+                <a href="https://ifrstool.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-sea-400 transition-colors">ifrstool.vercel.app</a>
               </div>
               <div className="flex items-center gap-2.5 text-gray-400 text-sm">
                 <MapPin className="w-4 h-4 text-sea-400" />
-                <span>Global — Serving 20+ Countries</span>
+                <span>Based in India — Serving Clients Worldwide</span>
               </div>
               <div className="flex items-center gap-2.5 text-gray-400 text-sm">
                 <Phone className="w-4 h-4 text-sea-400" />
@@ -85,7 +85,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-gray-500">
-            &copy; {new Date().getFullYear()} All in One Company. All rights reserved. Built by Prasana SS.
+            &copy; {new Date().getFullYear()} IFRS Tool. All rights reserved. Built by Prasana SS.
           </p>
           <div className="flex items-center gap-6">
             <a href="mailto:prabanajnprasanaacca@outlook.com" className="text-xs text-gray-500 hover:text-gray-300 transition-colors">Support</a>

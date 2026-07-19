@@ -2,9 +2,10 @@ import { motion } from 'framer-motion'
 import { Check, X, ArrowRight, Info } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
+import InteractiveTile from '../components/InteractiveTile'
 
 const competitors = [
-  { name: 'All in One Company', highlight: true },
+  { name: 'IFRS Tool', highlight: true },
   { name: 'SAP BPC' },
   { name: 'Oracle HFM' },
   { name: 'CCH Tagetik' },
@@ -112,7 +113,7 @@ export default function Comparison() {
             How We <span className="gradient-text">Compare</span>
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            See how All in One Company stacks up against legacy EPM platforms.
+            See how IFRS Tool stacks up against legacy EPM platforms.
             We offer more features, better pricing, and a modern architecture.
           </p>
         </AnimatedSection>
@@ -200,10 +201,10 @@ export default function Comparison() {
               },
             ].map((diff, i) => (
               <AnimatedSection key={i} delay={i * 0.08}>
-                <div className="glass-card rounded-2xl p-6 h-full">
+                <InteractiveTile className="glass-card rounded-2xl p-6 h-full" glowColor="rgba(20, 184, 158, 0.12)">
                   <h4 className="text-base font-bold text-white mb-2">{diff.title}</h4>
                   <p className="text-sm text-gray-400 leading-relaxed">{diff.description}</p>
-                </div>
+                </InteractiveTile>
               </AnimatedSection>
             ))}
           </div>
@@ -211,7 +212,7 @@ export default function Comparison() {
 
         {/* CTA */}
         <AnimatedSection className="mt-16 text-center">
-          <div className="glass-card rounded-3xl p-10 glow-border">
+          <InteractiveTile className="glass-card rounded-3xl p-10 glow-border" glowColor="rgba(20, 184, 158, 0.15)">
             <h2 className="text-3xl font-bold text-white mb-4">See the Difference Yourself</h2>
             <p className="text-gray-400 mb-6 max-w-lg mx-auto">
               Start a free 14-day trial or book a personalized demo to see how we compare.
@@ -224,7 +225,7 @@ export default function Comparison() {
                 View Pricing
               </Link>
             </div>
-          </div>
+          </InteractiveTile>
         </AnimatedSection>
       </div>
     </div>

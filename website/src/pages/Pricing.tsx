@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Check, X, ArrowRight, Zap, Shield, Building2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
+import InteractiveTile from '../components/InteractiveTile'
 
 const plans = [
   {
@@ -125,9 +126,12 @@ export default function Pricing() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-20">
           {plans.map((plan, i) => (
             <AnimatedSection key={plan.name} delay={i * 0.1}>
-              <div className={`glass-card rounded-3xl p-8 h-full relative ${
-                plan.popular ? 'ring-2 ring-sea-400/40 shadow-xl shadow-sea-500/10' : ''
-              }`}>
+              <InteractiveTile
+                className={`glass-card rounded-3xl p-8 h-full relative ${
+                  plan.popular ? 'ring-2 ring-sea-400/40 shadow-xl shadow-sea-500/10' : ''
+                }`}
+                glowColor={plan.popular ? 'rgba(20, 184, 158, 0.2)' : 'rgba(20, 184, 158, 0.1)'}
+              >
                 {plan.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-sea-400 to-sea-600 text-white text-xs font-semibold">
                     Most Popular
@@ -187,7 +191,7 @@ export default function Pricing() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </InteractiveTile>
             </AnimatedSection>
           ))}
         </div>
@@ -225,10 +229,10 @@ export default function Pricing() {
               },
             ].map((faq, i) => (
               <AnimatedSection key={i} delay={i * 0.05}>
-                <div className="glass-card rounded-2xl p-6">
+                <InteractiveTile className="glass-card rounded-2xl p-6" glowColor="rgba(20, 184, 158, 0.08)">
                   <h4 className="text-base font-semibold text-white mb-2">{faq.q}</h4>
                   <p className="text-sm text-gray-400 leading-relaxed">{faq.a}</p>
-                </div>
+                </InteractiveTile>
               </AnimatedSection>
             ))}
           </div>
@@ -236,7 +240,7 @@ export default function Pricing() {
 
         {/* CTA */}
         <AnimatedSection className="mt-16 text-center">
-          <div className="glass-card rounded-3xl p-10 glow-border">
+          <InteractiveTile className="glass-card rounded-3xl p-10 glow-border" glowColor="rgba(20, 184, 158, 0.15)">
             <h2 className="text-3xl font-bold text-white mb-4">Need a Custom Plan?</h2>
             <p className="text-gray-400 mb-6 max-w-lg mx-auto">
               For organizations with specific requirements, we offer tailored solutions with custom pricing.
@@ -244,7 +248,7 @@ export default function Pricing() {
             <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
               Contact Sales <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </InteractiveTile>
         </AnimatedSection>
       </div>
     </div>

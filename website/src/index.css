@@ -36,6 +36,122 @@ body {
   background: rgba(20, 184, 158, 0.5);
 }
 
+/* Water ripple effect */
+.water-ripple {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(20, 184, 158, 0.5);
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  animation: rippleExpand 0.6s ease-out forwards;
+}
+
+.water-ring {
+  position: fixed;
+  border-radius: 50%;
+  border: 1.5px solid rgba(20, 184, 158, 0.3);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.water-ring-1 {
+  width: 10px;
+  height: 10px;
+  animation: ringExpand 0.7s ease-out 0.05s forwards;
+}
+
+.water-ring-2 {
+  width: 10px;
+  height: 10px;
+  animation: ringExpand 0.85s ease-out 0.15s forwards;
+}
+
+@keyframes rippleExpand {
+  0% {
+    width: 6px;
+    height: 6px;
+    opacity: 0.8;
+  }
+  100% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes ringExpand {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.6;
+  }
+  100% {
+    width: 80px;
+    height: 80px;
+    opacity: 0;
+  }
+}
+
+/* Interactive tile */
+.interactive-tile {
+  position: relative;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.interactive-tile:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+.interactive-tile-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.interactive-tile-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* Shimmer on tiles */
+.shimmer-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(20, 184, 158, 0.4) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
 @layer components {
   .glass {
     background: rgba(15, 23, 42, 0.6);
@@ -57,12 +173,17 @@ body {
     -webkit-backdrop-filter: blur(24px);
     border: 1px solid rgba(20, 184, 158, 0.1);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
   }
 
   .glass-card:hover {
     border-color: rgba(20, 184, 158, 0.3);
     box-shadow: 0 8px 32px rgba(20, 184, 158, 0.1), 0 0 0 1px rgba(20, 184, 158, 0.05);
     transform: translateY(-4px);
+  }
+
+  .glass-card:active {
+    transform: translateY(-2px);
   }
 
   .gradient-text {
@@ -133,6 +254,11 @@ body {
     box-shadow: 0 8px 25px rgba(20, 184, 158, 0.4);
   }
 
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(20, 184, 158, 0.3);
+  }
+
   .btn-secondary {
     @apply px-8 py-3.5 rounded-xl font-semibold transition-all duration-300;
     background: rgba(255, 255, 255, 0.05);
@@ -144,6 +270,10 @@ body {
     background: rgba(20, 184, 158, 0.1);
     border-color: rgba(20, 184, 158, 0.4);
     transform: translateY(-2px);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(0);
   }
 }
 
@@ -160,4 +290,14 @@ body {
 @keyframes pulse-glow {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 0.8; }
+}
+
+/* Cursor hide on desktop for custom cursor */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, [role="button"], input, select, textarea, .interactive-tile {
+    cursor: none;
+  }
 }

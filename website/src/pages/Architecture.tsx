@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
+import InteractiveTile from '../components/InteractiveTile'
 
 const architectureLayers = [
   {
@@ -183,11 +184,11 @@ export default function Architecture() {
         <AnimatedSection>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
             {metrics.map((m) => (
-              <div key={m.label} className="glass-card rounded-xl p-5 text-center glow-border">
+              <InteractiveTile key={m.label} className="glass-card rounded-xl p-5 text-center glow-border" glowColor="rgba(20, 184, 158, 0.15)">
                 <m.icon className="w-6 h-6 text-sea-400 mx-auto mb-3" />
                 <div className="text-2xl font-bold gradient-text">{m.value}</div>
                 <div className="text-xs text-gray-400 mt-1">{m.label}</div>
-              </div>
+              </InteractiveTile>
             ))}
           </div>
         </AnimatedSection>
@@ -203,7 +204,7 @@ export default function Architecture() {
           <div className="space-y-4">
             {architectureLayers.map((layer, i) => (
               <AnimatedSection key={layer.layer} delay={i * 0.08}>
-                <div className="glass-card rounded-2xl overflow-hidden">
+                <InteractiveTile className="glass-card rounded-2xl overflow-hidden" glowColor="rgba(20, 184, 158, 0.08)">
                   <div className="flex flex-col lg:flex-row">
                     <div className={`w-full lg:w-64 p-6 bg-gradient-to-br ${layer.color} bg-opacity-10 flex flex-col justify-center`}>
                       <span className="text-xs font-medium text-white/60 uppercase tracking-wider">Layer {i + 1}</span>
@@ -221,7 +222,7 @@ export default function Architecture() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </InteractiveTile>
               </AnimatedSection>
             ))}
           </div>
@@ -239,7 +240,7 @@ export default function Architecture() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {securityFeatures.map((sf, i) => (
               <AnimatedSection key={sf.title} delay={i * 0.06}>
-                <div className="glass-card rounded-2xl p-6 h-full">
+                <InteractiveTile className="glass-card rounded-2xl p-6 h-full" glowColor="rgba(20, 184, 158, 0.1)">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-lg bg-sea-400/10 flex items-center justify-center">
                       <sf.icon className="w-5 h-5 text-sea-400" />
@@ -254,7 +255,7 @@ export default function Architecture() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </InteractiveTile>
               </AnimatedSection>
             ))}
           </div>
@@ -262,7 +263,7 @@ export default function Architecture() {
 
         {/* Compliance & Standards */}
         <AnimatedSection className="mb-24">
-          <div className="glass-card rounded-3xl p-10 sm:p-12">
+          <InteractiveTile className="glass-card rounded-3xl p-10 sm:p-12" glowColor="rgba(20, 184, 158, 0.1)">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
                 <h2 className="text-3xl font-bold text-white mb-4">
@@ -314,7 +315,7 @@ export default function Architecture() {
                 ))}
               </div>
             </div>
-          </div>
+          </InteractiveTile>
         </AnimatedSection>
 
         {/* Deployment */}
@@ -341,7 +342,7 @@ export default function Architecture() {
               },
             ].map((opt, i) => (
               <AnimatedSection key={opt.title} delay={i * 0.1}>
-                <div className="glass-card rounded-2xl p-7 h-full text-center">
+                <InteractiveTile className="glass-card rounded-2xl p-7 h-full text-center" glowColor="rgba(20, 184, 158, 0.12)">
                   <Server className="w-8 h-8 text-sea-400 mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-white mb-2">{opt.title}</h3>
                   <p className="text-sm text-gray-400 mb-5">{opt.desc}</p>
@@ -352,7 +353,7 @@ export default function Architecture() {
                       </span>
                     ))}
                   </div>
-                </div>
+                </InteractiveTile>
               </AnimatedSection>
             ))}
           </div>
@@ -360,7 +361,7 @@ export default function Architecture() {
 
         {/* CTA */}
         <AnimatedSection className="text-center">
-          <div className="glass-card rounded-3xl p-10 glow-border">
+          <InteractiveTile className="glass-card rounded-3xl p-10 glow-border" glowColor="rgba(20, 184, 158, 0.15)">
             <h2 className="text-3xl font-bold text-white mb-4">Have Security Questions?</h2>
             <p className="text-gray-400 mb-6 max-w-lg mx-auto">
               Our team can provide detailed security documentation, SOC 2 reports, and architecture deep-dives.
@@ -368,7 +369,7 @@ export default function Architecture() {
             <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
               Contact Security Team <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </InteractiveTile>
         </AnimatedSection>
       </div>
     </div>

@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion'
 import {
   Building2, Landmark, Factory, Heart, GraduationCap, ShoppingBag,
-  Bolt, Banknote, Truck, Stethoscope, ArrowRight, CheckCircle2, Users
+  Bolt, Banknote, Truck, Stethoscope, ArrowRight, CheckCircle2, Layers,
+  BarChart3, Globe, Target, Database, GitBranch
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
+import InteractiveTile from '../components/InteractiveTile'
 
 const industries = [
   {
@@ -72,13 +74,25 @@ const industries = [
   },
 ]
 
-const roles = [
-  { title: 'CFOs & Finance Directors', benefit: 'Complete financial visibility across all entities, automated consolidation, and real-time dashboards for strategic decision-making.' },
-  { title: 'Group Financial Controllers', benefit: 'Multi-entity consolidation with automated eliminations, currency translation, and IFRS compliance — all in one platform.' },
-  { title: 'IFRS Compliance Officers', benefit: '7+ IFRS standards covered out-of-the-box with automated calculations, disclosure generation, and audit trails.' },
-  { title: 'Financial Analysts', benefit: 'Built-in BI tools with visual query builder, 12+ chart types, and multi-database connectivity for deep analysis.' },
-  { title: 'IT Directors & CIOs', benefit: 'Single platform replacing 5-10 point solutions, reducing integration complexity and total cost of ownership.' },
-  { title: 'Internal Auditors', benefit: 'Comprehensive audit trail, role-based access control, and data validation rules for SOX and regulatory compliance.' },
+const multiGaapFeatures = [
+  { icon: Layers, title: 'Multi-GAAP Ledger', desc: 'Maintain parallel ledgers under different accounting frameworks — IFRS, local GAAP, US GAAP, and custom standards — all from a single source of truth.' },
+  { icon: GitBranch, title: 'Automatic Reconciliation', desc: 'Built-in reconciliation between GAAP frameworks automatically identifies and tracks differences in recognition, measurement, and presentation.' },
+  { icon: BarChart3, title: 'Dual Reporting', desc: 'Generate financial statements for multiple frameworks simultaneously. One data set, multiple compliant outputs.' },
+  { icon: Globe, title: 'Country-Specific Standards', desc: 'Pre-configured templates for 50+ country-specific local GAAP requirements alongside international standards.' },
+]
+
+const osrFeatures = [
+  { icon: Target, title: 'Space-Based Reporting', desc: 'Organize financial reporting by operational spaces — business units, product lines, geographies, or any custom dimension — rather than just legal entity hierarchies.' },
+  { icon: Database, title: 'Flexible Data Mapping', desc: 'Map operational data directly to reporting spaces with automatic consolidation rules, eliminating manual reclassification.' },
+  { icon: BarChart3, title: 'Real-Time KPI Dashboards', desc: 'Each operational space gets its own live dashboard with drill-down from group level to individual cost centers.' },
+  { icon: GitBranch, title: 'Cross-Space Analytics', desc: 'Compare performance across spaces, track inter-space transactions, and run what-if scenarios across the entire operational structure.' },
+]
+
+const customAxesFeatures = [
+  { icon: Layers, title: 'Multi-Dimensional Analysis', desc: 'Define unlimited custom axes — by product, geography, channel, project, or any business dimension — and analyze financials along any combination.' },
+  { icon: Target, title: 'Axis-Based Consolidation', desc: 'Run consolidation along custom axes: consolidate by region, by product line, or by management segment — all with proper eliminations.' },
+  { icon: BarChart3, title: 'Dynamic Slicing & Dicing', desc: 'Users can pivot financial data along any axis in real-time. Drag, drop, filter — instant multi-dimensional insights.' },
+  { icon: Globe, title: 'Regulatory Segment Reporting', desc: 'Automatically produce IFRS 8 segment disclosures from your custom axes configuration, including required reconciliations.' },
 ]
 
 export default function WhoWeServe() {
@@ -102,7 +116,7 @@ export default function WhoWeServe() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
           {industries.map((industry, i) => (
             <AnimatedSection key={industry.name} delay={i * 0.06}>
-              <div className="glass-card rounded-2xl p-7 h-full group">
+              <InteractiveTile className="glass-card rounded-2xl p-7 h-full group" glowColor="rgba(20, 184, 158, 0.1)">
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                   <industry.icon className="w-6 h-6 text-white" />
                 </div>
@@ -117,27 +131,101 @@ export default function WhoWeServe() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </InteractiveTile>
             </AnimatedSection>
           ))}
         </div>
 
-        {/* Roles */}
-        <AnimatedSection className="mb-20">
+        {/* Multi-GAAP Support */}
+        <AnimatedSection className="mb-24">
           <div className="text-center mb-12">
-            <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Built For Every Role</span>
+            <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Accounting Frameworks</span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3">
-              Designed Around Your Team
+              Multi-GAAP Support
             </h2>
+            <p className="text-gray-400 mt-2 max-w-xl mx-auto">
+              Report under multiple accounting frameworks from a single data set.
+              No duplicate entries, no reconciliation headaches.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {roles.map((role, i) => (
-              <AnimatedSection key={role.title} delay={i * 0.06}>
-                <div className="glass-card rounded-2xl p-6 h-full">
-                  <Users className="w-6 h-6 text-sea-400 mb-4" />
-                  <h3 className="text-lg font-bold text-white mb-2">{role.title}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{role.benefit}</p>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {multiGaapFeatures.map((f, i) => (
+              <AnimatedSection key={f.title} delay={i * 0.08}>
+                <InteractiveTile className="glass-card rounded-2xl p-7 h-full" glowColor="rgba(20, 184, 158, 0.12)">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-lg bg-sea-400/10 flex items-center justify-center flex-shrink-0">
+                      <f.icon className="w-5 h-5 text-sea-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white mb-2">{f.title}</h3>
+                      <p className="text-sm text-gray-400 leading-relaxed">{f.desc}</p>
+                    </div>
+                  </div>
+                </InteractiveTile>
+              </AnimatedSection>
+            ))}
+          </div>
+        </AnimatedSection>
+
+        {/* Operational Space Reporting */}
+        <AnimatedSection className="mb-24">
+          <div className="glass-card rounded-3xl p-10 sm:p-12">
+            <div className="text-center mb-10">
+              <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Beyond Legal Entities</span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3">
+                Operational Space Reporting
+              </h2>
+              <p className="text-gray-400 mt-2 max-w-xl mx-auto">
+                Report financials by how your business actually operates — not just by legal entity.
+                Define operational spaces and get real-time consolidated views across any organizational dimension.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {osrFeatures.map((f, i) => (
+                <AnimatedSection key={f.title} delay={i * 0.08}>
+                  <InteractiveTile className="glass-light rounded-2xl p-6 h-full" glowColor="rgba(56, 189, 248, 0.12)">
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-ocean-400/10 flex items-center justify-center flex-shrink-0">
+                        <f.icon className="w-5 h-5 text-ocean-400" />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-white mb-2">{f.title}</h3>
+                        <p className="text-sm text-gray-400 leading-relaxed">{f.desc}</p>
+                      </div>
+                    </div>
+                  </InteractiveTile>
+                </AnimatedSection>
+              ))}
+            </div>
+          </div>
+        </AnimatedSection>
+
+        {/* Custom Axes */}
+        <AnimatedSection className="mb-24">
+          <div className="text-center mb-12">
+            <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Flexible Analysis</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-3">
+              Custom Axes
+            </h2>
+            <p className="text-gray-400 mt-2 max-w-xl mx-auto">
+              Define your own analytical dimensions. Slice, dice, and consolidate
+              financial data along any business axis you need.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {customAxesFeatures.map((f, i) => (
+              <AnimatedSection key={f.title} delay={i * 0.08}>
+                <InteractiveTile className="glass-card rounded-2xl p-7 h-full" glowColor="rgba(20, 184, 158, 0.12)">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-lg bg-violet-400/10 flex items-center justify-center flex-shrink-0">
+                      <f.icon className="w-5 h-5 text-violet-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white mb-2">{f.title}</h3>
+                      <p className="text-sm text-gray-400 leading-relaxed">{f.desc}</p>
+                    </div>
+                  </div>
+                </InteractiveTile>
               </AnimatedSection>
             ))}
           </div>
@@ -157,12 +245,7 @@ export default function WhoWeServe() {
                   while our high-connection pool handles peak loads during month-end close.
                 </p>
                 <div className="space-y-4">
-                  {[
-                    { entities: '10 Entities', status: 'Fully Ready', color: 'text-emerald-400' },
-                    { entities: '100 Entities', status: 'Ready with Minor Degradation', color: 'text-sea-400' },
-                    { entities: '1,000 Entities', status: 'Optimized Performance', color: 'text-blue-400' },
-                    { entities: '10,000+ Entities', status: 'Enterprise Architecture', color: 'text-violet-400' },
-                  ].map((s) => (
+                  {scaleCapabilities.map((s) => (
                     <div key={s.entities} className="flex items-center justify-between p-3 glass-light rounded-xl">
                       <span className="text-sm font-medium text-white">{s.entities}</span>
                       <span className={`text-sm font-medium ${s.color}`}>{s.status}</span>

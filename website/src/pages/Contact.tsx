@@ -5,12 +5,13 @@ import {
   CheckCircle2, Building2
 } from 'lucide-react'
 import AnimatedSection from '../components/AnimatedSection'
+import InteractiveTile from '../components/InteractiveTile'
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'prabanajnprasanaacca@outlook.com', href: 'mailto:prabanajnprasanaacca@outlook.com' },
-  { icon: Globe, label: 'Website', value: 'firstool.vercel.app', href: 'https://firstool.vercel.app' },
+  { icon: Globe, label: 'Website', value: 'ifrstool.vercel.app', href: 'https://ifrstool.vercel.app' },
   { icon: Clock, label: 'Support Hours', value: '24/7 Enterprise Support', href: '' },
-  { icon: MapPin, label: 'Coverage', value: 'Global — 20+ Countries', href: '' },
+  { icon: MapPin, label: 'Location', value: 'India — Serving Clients Worldwide', href: '' },
 ]
 
 export default function Contact() {
@@ -58,7 +59,7 @@ export default function Contact() {
           <AnimatedSection direction="left">
             <div className="space-y-6">
               {contactInfo.map((info) => (
-                <div key={info.label} className="glass-card rounded-xl p-5 flex items-start gap-4">
+                <InteractiveTile key={info.label} className="glass-card rounded-xl p-5 flex items-start gap-4" glowColor="rgba(20, 184, 158, 0.1)">
                   <div className="w-10 h-10 rounded-lg bg-sea-400/10 flex items-center justify-center flex-shrink-0">
                     <info.icon className="w-5 h-5 text-sea-400" />
                   </div>
@@ -72,9 +73,9 @@ export default function Contact() {
                       <div className="text-sm text-white">{info.value}</div>
                     )}
                   </div>
-                </div>
+                </InteractiveTile>
               ))}
-              <div className="glass-card rounded-xl p-6">
+              <InteractiveTile className="glass-card rounded-xl p-6" glowColor="rgba(20, 184, 158, 0.08)">
                 <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
                   <MessageSquare className="w-4 h-4 text-sea-400" />
                   What to Expect
@@ -87,12 +88,12 @@ export default function Contact() {
                     </div>
                   ))}
                 </div>
-              </div>
+              </InteractiveTile>
             </div>
           </AnimatedSection>
 
           <AnimatedSection direction="up" className="lg:col-span-2">
-            <div className="glass-card rounded-2xl p-8 sm:p-10">
+            <InteractiveTile className="glass-card rounded-2xl p-8 sm:p-10" glowColor="rgba(20, 184, 158, 0.06)">
               {submitted ? (
                 <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-16">
                   <div className="w-16 h-16 rounded-full bg-sea-400/20 flex items-center justify-center mx-auto mb-6">
@@ -183,7 +184,7 @@ export default function Contact() {
                   </p>
                 </form>
               )}
-            </div>
+            </InteractiveTile>
           </AnimatedSection>
         </div>
       </div>

@@ -59,8 +59,8 @@ export default function Navbar() {
               <Zap className="w-5 h-5 text-white" />
             </div>
             <div>
-              <span className="text-lg font-bold text-white tracking-tight">All in One</span>
-              <span className="text-lg font-light text-sea-400 ml-1">Company</span>
+              <span className="text-lg font-bold text-white tracking-tight">IFRS</span>
+              <span className="text-lg font-light text-sea-400 ml-1">Tool</span>
             </div>
           </Link>
 
@@ -112,7 +112,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <Link to="/contact" className="btn-primary text-sm flex items-center gap-2">
               <Shield className="w-4 h-4" />
-              Get Started
+              Book a Demo
             </Link>
           </div>
 
@@ -154,7 +154,7 @@ export default function Navbar() {
                 </div>
               ))}
               <div className="pt-3 px-4">
-                <Link to="/contact" className="btn-primary text-sm w-full block text-center">Get Started</Link>
+                <Link to="/contact" className="btn-primary text-sm w-full block text-center">Book a Demo</Link>
               </div>
             </div>
           </motion.div>

@@ -48,13 +48,6 @@ export default function IFRS16Solution() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero */}
         <AnimatedSection className="mb-20">
-          <div className="flex items-center gap-2 text-sm text-sea-400 mb-4">
-            <Link to="/" className="hover:text-sea-300 transition-colors">Home</Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link to="/features" className="hover:text-sea-300 transition-colors">Solutions</Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-gray-400">IFRS 16 Lease Accounting</span>
-          </div>
           <div className="flex flex-col lg:flex-row gap-12 items-start">
             <div className="flex-1">
               <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">IFRS 16</span>

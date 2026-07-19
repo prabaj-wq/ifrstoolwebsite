@@ -45,6 +45,10 @@ export default {
         'scale-in': 'scaleIn 0.5s ease-out',
         'blur-in': 'blurIn 0.8s ease-out',
         'gradient-x': 'gradientX 15s ease infinite',
+        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+        'border-glow': 'borderGlow 2s ease-in-out infinite',
+        'shimmer': 'shimmer 2.5s linear infinite',
+        'tile-hover': 'tileHover 0.3s ease-out',
       },
       keyframes: {
         float: {
@@ -78,6 +82,22 @@ export default {
         gradientX: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
+        },
+        glowPulse: {
+          '0%, 100%': { boxShadow: '0 0 15px rgba(20, 184, 158, 0.15), inset 0 0 15px rgba(20, 184, 158, 0.05)' },
+          '50%': { boxShadow: '0 0 30px rgba(20, 184, 158, 0.3), inset 0 0 30px rgba(20, 184, 158, 0.1)' },
+        },
+        borderGlow: {
+          '0%, 100%': { borderColor: 'rgba(20, 184, 158, 0.1)' },
+          '50%': { borderColor: 'rgba(20, 184, 158, 0.35)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+        tileHover: {
+          '0%': { transform: 'translateY(0) scale(1)' },
+          '100%': { transform: 'translateY(-6px) scale(1.01)' },
         },
       },
     },

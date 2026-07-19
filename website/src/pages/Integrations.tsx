@@ -44,7 +44,7 @@ export default function Integrations() {
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             From Excel formulas to enterprise BI tools, from Office add-ins to REST APIs — 
-            All in One Company integrates deeply with your existing workflow.
+            IFRS Tool integrates deeply with your existing workflow.
           </p>
         </AnimatedSection>
 

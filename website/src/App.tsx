@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'
+import WaterRipple from './components/WaterRipple'
+import MouseGlow from './components/MouseGlow'
 import Home from './pages/Home'
 import Features from './pages/Features'
 import Modules from './pages/Modules'
@@ -22,6 +25,9 @@ function App() {
     <BrowserRouter>
       <div className="min-h-screen bg-[#0a0f1a] bg-grid relative">
         <div className="fixed inset-0 bg-radial-large pointer-events-none" />
+        <MouseGlow />
+        <WaterRipple />
+        <ScrollToTop />
         <Navbar />
         <main className="relative z-10">
           <Routes>

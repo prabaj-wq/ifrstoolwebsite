@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
+import InteractiveTile from '../components/InteractiveTile'
 
 const modules = [
   {
@@ -278,7 +279,7 @@ export default function Modules() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {modules.map((mod, i) => (
             <AnimatedSection key={mod.name} delay={i * 0.04}>
-              <div className="glass-card rounded-2xl p-7 h-full group">
+              <InteractiveTile className="glass-card rounded-2xl p-7 h-full group" glowColor="rgba(20, 184, 158, 0.08)">
                 <div className="flex items-start gap-5">
                   <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${mod.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                     <mod.icon className="w-7 h-7 text-white" />
@@ -296,14 +297,14 @@ export default function Modules() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </InteractiveTile>
             </AnimatedSection>
           ))}
         </div>
 
         {/* Architecture Note */}
         <AnimatedSection className="mt-20">
-          <div className="glass-card rounded-3xl p-10 sm:p-12">
+          <InteractiveTile className="glass-card rounded-3xl p-10 sm:p-12" glowColor="rgba(20, 184, 158, 0.1)">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
                 <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Built Different</span>
@@ -311,7 +312,7 @@ export default function Modules() {
                   One Platform, Not a Patchwork
                 </h2>
                 <p className="text-gray-400 leading-relaxed mb-6">
-                  Unlike competitors who stitch together acquisitions, every module in All in One Company 
+                  Unlike competitors who stitch together acquisitions, every module in IFRS Tool 
                   is built on a shared data model, security framework, and integration layer. Changes in 
                   one module automatically flow to all others — no double-entry, no data silos.
                 </p>
@@ -345,7 +346,7 @@ export default function Modules() {
                 </div>
               </div>
             </div>
-          </div>
+          </InteractiveTile>
         </AnimatedSection>
 
         {/* CTA */}
