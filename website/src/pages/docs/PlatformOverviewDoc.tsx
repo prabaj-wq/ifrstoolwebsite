@@ -29,7 +29,7 @@ const layers = [
     icon: Database,
     title: 'Data Layer',
     description:
-      'PostgreSQL database with row-level security and full audit trails. Each company's data is fully isolated at the database level.',
+      'PostgreSQL database with row-level security and full audit trails. Each company\'s data is fully isolated at the database level.',
   },
   {
     icon: Cpu,
