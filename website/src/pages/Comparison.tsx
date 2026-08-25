@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Check, X, ArrowRight, Info } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'

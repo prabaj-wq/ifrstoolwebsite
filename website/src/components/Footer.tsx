@@ -1,80 +1,84 @@
-import { Link } from 'react-router-dom'
-import { Zap, Mail, MapPin, Phone, ArrowUpRight, Globe } from 'lucide-react'
+import { Link } from "react-router-dom";
+import { Zap, Mail, MapPin, Globe, ArrowUpRight } from "lucide-react";
 
 const footerLinks = {
-  Solutions: [
-    { name: 'IFRS 16 Leases', path: '/solutions/ifrs16' },
-    { name: 'IFRS Consolidation', path: '/solutions/consolidation' },
-    { name: 'IFRS 3 PPA', path: '/solutions/ppa' },
-    { name: 'IAS 36 Impairment', path: '/solutions/ias36' },
-    { name: 'AI Intelligence', path: '/solutions/ai' },
-    { name: 'OS Desktop', path: '/solutions/os-desktop' },
+  Product: [
+    { label: "Platform Overview", to: "/product/platform" },
+    { label: "OS Desktop", to: "/product/os-desktop" },
+    { label: "AI Assistant", to: "/product/ai" },
+    { label: "Mobile Experience", to: "/product/mobile" },
+    { label: "Security", to: "/product/security" },
+    { label: "Technology", to: "/product/technology" },
   ],
-  Platform: [
-    { name: 'Features', path: '/features' },
-    { name: 'Modules', path: '/modules' },
-    { name: 'Integrations', path: '/integrations' },
-    { name: 'Pricing', path: '/pricing' },
-    { name: 'Comparison', path: '/comparison' },
-    { name: 'Architecture', path: '/architecture' },
+  Modules: [
+    { label: "IFRS 16 Leases", to: "/modules/ifrs16" },
+    { label: "IAS 16 PP&E", to: "/modules/ias16" },
+    { label: "Consolidation", to: "/modules/consolidation" },
+    { label: "Journals", to: "/modules/journals" },
+    { label: "Asset Register", to: "/modules/asset-register" },
+    { label: "Report Studio", to: "/modules/report-studio" },
+  ],
+  Resources: [
+    { label: "Documentation", to: "/docs/getting-started" },
+    { label: "Getting Started", to: "/docs/getting-started" },
+    { label: "Version History", to: "/versions" },
+    { label: "Pricing", to: "/pricing" },
+    { label: "Support", to: "/support" },
+    { label: "Comparison", to: "/comparison" },
   ],
   Company: [
-    { name: 'Who We Serve', path: '/who-we-serve' },
-    { name: 'Contact', path: '/contact' },
-    { name: 'Privacy Policy', path: '#' },
-    { name: 'Terms of Service', path: '#' },
+    { label: "Contact", to: "/contact" },
+    { label: "Request Demo", to: "/contact" },
+    { label: "Who We Serve", to: "/who-we-serve" },
+    { label: "Architecture", to: "/architecture" },
   ],
-}
+};
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="relative border-t border-white/5">
-      <div className="absolute inset-0 bg-gradient-to-t from-sea-950/20 to-transparent pointer-events-none" />
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-          <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sea-400 to-sea-600 flex items-center justify-center">
-                <Zap className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <span className="text-lg font-bold text-white">IFRS</span>
-                <span className="text-lg font-light text-sea-400 ml-1">Tool</span>
-              </div>
+    <footer className="relative border-t border-white/10 bg-black/60 backdrop-blur-xl">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="col-span-1 lg:col-span-1">
+            <Link to="/" className="flex items-center gap-2 text-xl font-bold">
+              <Zap className="h-6 w-6 text-emerald-400" />
+              <span>
+                IFRS <span className="text-emerald-400">Tool</span>
+              </span>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-sm">
-              Enterprise-grade EPM platform with IFRS consolidation, lease accounting, financial reporting,
-              AI-powered analytics, and 30+ integrated modules. Built for professional finance teams.
+            <p className="mt-4 text-sm text-neutral-400 leading-relaxed">
+              Enterprise IFRS compliance platform. Leases, consolidation, and
+              financial reporting in one powerful suite.
             </p>
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2.5 text-gray-400 text-sm">
-                <Mail className="w-4 h-4 text-sea-400" />
-                <a href="mailto:prabanajnprasanaacca@outlook.com" className="hover:text-sea-400 transition-colors">prabanajnprasanaacca@outlook.com</a>
-              </div>
-              <div className="flex items-center gap-2.5 text-gray-400 text-sm">
-                <Globe className="w-4 h-4 text-sea-400" />
-                <a href="https://ifrstool.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-sea-400 transition-colors">ifrstool.vercel.app</a>
-              </div>
-              <div className="flex items-center gap-2.5 text-gray-400 text-sm">
-                <MapPin className="w-4 h-4 text-sea-400" />
-                <span>Based in India — Serving Clients Worldwide</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-gray-400 text-sm">
-                <Phone className="w-4 h-4 text-sea-400" />
-                <span>Enterprise Support 24/7</span>
+            <div className="mt-6 space-y-2">
+              <a
+                href="mailto:prabanajnprasanaacca@outlook.com"
+                className="flex items-center gap-2 text-sm text-neutral-400 hover:text-emerald-400 transition-colors"
+              >
+                <Mail className="h-4 w-4" />
+                prabanajnprasanaacca@outlook.com
+              </a>
+              <div className="flex items-center gap-2 text-sm text-neutral-400">
+                <MapPin className="h-4 w-4" />
+                India
               </div>
             </div>
           </div>
 
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h3 className="text-sm font-semibold text-white mb-4 uppercase tracking-wider">{title}</h3>
-              <ul className="space-y-3">
+              <h3 className="text-sm font-semibold text-white">{title}</h3>
+              <ul className="mt-4 space-y-3">
                 {links.map((link) => (
-                  <li key={link.name}>
-                    <Link to={link.path} className="text-sm text-gray-400 hover:text-sea-400 transition-colors duration-300 flex items-center gap-1 group">
-                      {link.name}
-                      <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="group flex items-center gap-1 text-sm text-neutral-400 hover:text-emerald-400 transition-colors"
+                    >
+                      {link.label}
+                      <ArrowUpRight className="h-3 w-3 opacity-0 -translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all" />
                     </Link>
                   </li>
                 ))}
@@ -83,17 +87,27 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-500">
-            &copy; {new Date().getFullYear()} IFRS Tool. All rights reserved. Built by Prasana SS.
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+          <p className="text-xs text-neutral-500">
+            &copy; {year} IFRS Tool. All rights reserved. Built by Prasana SS.
           </p>
           <div className="flex items-center gap-6">
-            <a href="mailto:prabanajnprasanaacca@outlook.com" className="text-xs text-gray-500 hover:text-gray-300 transition-colors">Support</a>
-            <Link to="/contact" className="text-xs text-gray-500 hover:text-gray-300 transition-colors">Contact</Link>
-            <Link to="/architecture" className="text-xs text-gray-500 hover:text-gray-300 transition-colors">Security</Link>
+            <a href="#" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
+              Privacy Policy
+            </a>
+            <a href="#" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
+              Terms of Service
+            </a>
+            <Link to="/product/security" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
+              Security
+            </Link>
+          </div>
+          <div className="flex items-center gap-2 text-xs text-neutral-500">
+            <Globe className="h-3 w-3" />
+            India
           </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }
