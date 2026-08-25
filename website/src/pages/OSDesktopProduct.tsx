@@ -3,7 +3,7 @@ import {
   Monitor, FolderOpen, Calculator, FileText, Mail, MessageSquare,
   Image, Film, Settings, Search, Layout, Shield, Palette, Maximize2,
   Grid3X3, Layers, Zap, ArrowRight, Cpu, Move, MousePointer2,
-  WindowMaximize, PanelLeft, ChevronRight, Globe, Briefcase, Presentation,
+  Maximize, PanelLeft, ChevronRight, Globe, Briefcase,
   Store, Wrench, BookOpen, SlidersHorizontal, Music
 } from 'lucide-react'
 import { motion } from 'framer-motion'
@@ -22,7 +22,7 @@ const apps = [
   { icon: MessageSquare, name: 'Messenger', desc: 'Real-time messaging and communication hub.' },
   { icon: FileText, name: 'Office Editor', desc: 'Word processing, spreadsheets, and presentations.' },
   { icon: Settings, name: 'Settings', desc: 'Customize themes, wallpapers, sounds, dock, and system preferences.' },
-  { icon: Presentation, name: 'PDF Viewer', desc: 'Render, navigate, and annotate PDF documents.' },
+  { icon: FileText, name: 'PDF Viewer', desc: 'Render, navigate, and annotate PDF documents.' },
   { icon: Film, name: 'Video Viewer', desc: 'Play and manage video files with playback controls.' },
   { icon: Globe, name: 'Browser', desc: 'Integrated web browser for browsing within the desktop.' },
 ]

@@ -4,7 +4,7 @@ import {
   Calculator, BarChart3, FileText, RefreshCw, DollarSign, GitBranch,
   Database, Clock, Eye, TrendingUp, Settings, FileSpreadsheet, Download,
   Upload, Shield, Target, PieChart, Calendar, BookOpen, Landmark,
-  ChevronRight, RotateCcw, GitCommit, ArrowUpRight, ArrowDownRight
+  ChevronRight, RotateCcw, GitCommit, ArrowUpRight, ArrowDownRight, Globe
 } from 'lucide-react'
 import AnimatedSection from '../../components/AnimatedSection'
 

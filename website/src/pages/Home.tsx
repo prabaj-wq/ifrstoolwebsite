@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import {
   Shield, BarChart3, Brain, Monitor, FileSpreadsheet, Smartphone,
   BookOpen, Building2, Cpu, Newspaper, Layers, PieChart, Bot, Table2,
-  Lock, KeyRound, Fingerprint, Sso, UserCheck, Building, ScrollText,
+  Lock, KeyRound, Fingerprint, UserCheck, Building, ScrollText,
   Database, Server, Container, Globe, ArrowRight, ChevronRight, CheckCircle2,
   Zap, TrendingUp, Workflow, GitBranch
 } from 'lucide-react'
