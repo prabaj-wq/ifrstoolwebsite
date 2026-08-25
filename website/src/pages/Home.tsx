@@ -80,7 +80,7 @@ const securityFeatures = [
   { icon: Lock, label: 'JWT Authentication' },
   { icon: Shield, label: 'Two-Factor Auth' },
   { icon: Fingerprint, label: 'Passkeys / WebAuthn' },
-  { icon: Sso, label: 'SSO Integration' },
+  { icon: KeyRound, label: 'SSO Integration' },
   { icon: UserCheck, label: 'RBAC Permissions' },
   { icon: Building, label: 'Company Isolation' },
   { icon: ScrollText, label: 'Audit Trails' },
