@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, Search, Zap } from 'lucide-react';
 import MegaMenu from './MegaMenu';
 import OfficeMegaMenu from './OfficeMegaMenu';
+import ModulesMegaMenu from './ModulesMegaMenu';
 
 interface NavItem { label: string; path: string; }
 interface DropdownItem { label: string; path: string; columns?: boolean; }
@@ -54,8 +55,10 @@ export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [megaOpen, setMegaOpen] = useState(false);
   const [officeMegaOpen, setOfficeMegaOpen] = useState(false);
+  const [modulesMegaOpen, setModulesMegaOpen] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
   const officeMegaRef = useRef<HTMLDivElement>(null);
+  const modulesMegaRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -64,13 +67,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); setMegaOpen(false); setOfficeMegaOpen(false); }, [location.pathname]);
+  useEffect(() => { setMobileOpen(false); setMegaOpen(false); setOfficeMegaOpen(false); setModulesMegaOpen(false); }, [location.pathname]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMegaOpen(false);
         setOfficeMegaOpen(false);
+        setModulesMegaOpen(false);
         setOpenDropdown(null);
       }
     };
@@ -86,10 +90,13 @@ export default function Navbar() {
       if (officeMegaRef.current && !officeMegaRef.current.contains(e.target as Node)) {
         setOfficeMegaOpen(false);
       }
+      if (modulesMegaRef.current && !modulesMegaRef.current.contains(e.target as Node)) {
+        setModulesMegaOpen(false);
+      }
     };
-    if (megaOpen || officeMegaOpen) document.addEventListener('mousedown', handleClickOutside);
+    if (megaOpen || officeMegaOpen || modulesMegaOpen) document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [megaOpen, officeMegaOpen]);
+  }, [megaOpen, officeMegaOpen, modulesMegaOpen]);
 
   const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + '/');
 
@@ -149,7 +156,14 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-6">
             <Link to="/" className={`text-sm transition-colors ${isActive('/') ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>Home</Link>
             {renderDropdown('Product', productItems)}
-            {renderDropdown('Modules', moduleItems)}
+            <div className="relative" ref={modulesMegaRef} onMouseEnter={() => setModulesMegaOpen(true)} onMouseLeave={() => setModulesMegaOpen(false)}>
+              <button
+                onClick={() => setModulesMegaOpen(!modulesMegaOpen)}
+                className={`flex items-center gap-1 text-sm transition-colors ${isActive('/modules') ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>
+                Modules <ChevronDown className={`w-3.5 h-3.5 transition-transform ${modulesMegaOpen ? 'rotate-180' : ''}`} />
+              </button>
+              <ModulesMegaMenu isOpen={modulesMegaOpen} onClose={() => setModulesMegaOpen(false)} />
+            </div>
             <div className="relative" ref={megaRef} onMouseEnter={() => setMegaOpen(true)} onMouseLeave={() => setMegaOpen(false)}>
               <button
                 onClick={() => setMegaOpen(!megaOpen)}

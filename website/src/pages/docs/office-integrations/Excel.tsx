@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
-  FileSpreadsheet, ArrowRight, CheckCircle2, Globe, Settings, RefreshCw,
-  MousePointerClick, Download, Upload, Lock, Clock, Layers
+  ArrowRight, CheckCircle2, Globe, Settings
 } from 'lucide-react'
 import DocLayout from '../../../components/DocLayout'
 

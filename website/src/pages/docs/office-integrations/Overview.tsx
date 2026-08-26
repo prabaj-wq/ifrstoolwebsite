@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { FileSpreadsheet, FileText, Presentation, ArrowRight, CheckCircle2 } from 'lucide-react'
-import DocLayout from '../../components/DocLayout'
+import { FileSpreadsheet, FileText, ArrowRight, CheckCircle2 } from 'lucide-react'
+import DocLayout from '../../../components/DocLayout'
 
 const PresentationIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
