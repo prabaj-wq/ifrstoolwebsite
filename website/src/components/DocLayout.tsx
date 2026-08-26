@@ -48,6 +48,15 @@ const sidebarSections = [
     ],
   },
   {
+    title: 'OFFICE INTEGRATIONS',
+    items: [
+      { name: 'Overview', path: '/docs/office-integrations' },
+      { name: 'Excel', path: '/docs/office-integrations/excel' },
+      { name: 'Word', path: '/docs/office-integrations/word' },
+      { name: 'PowerPoint', path: '/docs/office-integrations/powerpoint' },
+    ],
+  },
+  {
     title: 'MODULES',
     items: [
       { name: 'Modules Overview', path: '/docs/modules' },

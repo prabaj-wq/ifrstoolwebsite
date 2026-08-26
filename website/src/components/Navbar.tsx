@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, Search, Zap } from 'lucide-react';
 import MegaMenu from './MegaMenu';
+import OfficeMegaMenu from './OfficeMegaMenu';
 
 interface NavItem { label: string; path: string; }
 interface DropdownItem { label: string; path: string; columns?: boolean; }
@@ -32,6 +33,13 @@ const moduleItems: DropdownItem[] = [
   { label: 'Process / Workflow', path: '/modules/process-workflow' },
 ];
 
+const officeItems: DropdownItem[] = [
+  { label: 'Overview', path: '/integrations/office' },
+  { label: 'Excel', path: '/integrations/office/excel' },
+  { label: 'Word', path: '/integrations/office/word' },
+  { label: 'PowerPoint', path: '/integrations/office/powerpoint' },
+];
+
 const navLinks: NavItem[] = [
   { label: 'Documentation', path: '/docs/getting-started' },
   { label: 'Pricing', path: '/pricing' },
@@ -45,7 +53,9 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [officeMegaOpen, setOfficeMegaOpen] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
+  const officeMegaRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -54,12 +64,13 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); setMegaOpen(false); }, [location.pathname]);
+  useEffect(() => { setMobileOpen(false); setMegaOpen(false); setOfficeMegaOpen(false); }, [location.pathname]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMegaOpen(false);
+        setOfficeMegaOpen(false);
         setOpenDropdown(null);
       }
     };
@@ -72,10 +83,13 @@ export default function Navbar() {
       if (megaRef.current && !megaRef.current.contains(e.target as Node)) {
         setMegaOpen(false);
       }
+      if (officeMegaRef.current && !officeMegaRef.current.contains(e.target as Node)) {
+        setOfficeMegaOpen(false);
+      }
     };
-    if (megaOpen) document.addEventListener('mousedown', handleClickOutside);
+    if (megaOpen || officeMegaOpen) document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [megaOpen]);
+  }, [megaOpen, officeMegaOpen]);
 
   const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + '/');
 
@@ -144,6 +158,14 @@ export default function Navbar() {
               </button>
               <MegaMenu isOpen={megaOpen} onClose={() => setMegaOpen(false)} />
             </div>
+            <div className="relative" ref={officeMegaRef} onMouseEnter={() => setOfficeMegaOpen(true)} onMouseLeave={() => setOfficeMegaOpen(false)}>
+              <button
+                onClick={() => setOfficeMegaOpen(!officeMegaOpen)}
+                className={`flex items-center gap-1 text-sm transition-colors ${isActive('/integrations/office') ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>
+                Office <ChevronDown className={`w-3.5 h-3.5 transition-transform ${officeMegaOpen ? 'rotate-180' : ''}`} />
+              </button>
+              <OfficeMegaMenu isOpen={officeMegaOpen} onClose={() => setOfficeMegaOpen(false)} />
+            </div>
             {navLinks.map(link => (
               <Link key={link.path} to={link.path}
                 className={`text-sm transition-colors ${isActive(link.path) ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>
@@ -189,6 +211,7 @@ export default function Navbar() {
                 { label: 'NCI', path: '/modules/nci' },
                 { label: 'FX / Currency', path: '/modules/fx-currency' },
               ]} />
+              <MobileAccordion label="Office" items={officeItems} />
               {navLinks.map(link => (
                 <Link key={link.path} to={link.path}
                   className={`block py-2.5 text-sm ${isActive(link.path) ? 'text-[#14b89e]' : 'text-gray-300'}`}>

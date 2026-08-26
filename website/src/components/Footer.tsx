@@ -10,6 +10,12 @@ const footerLinks = {
     { label: "Security", to: "/product/security" },
     { label: "Technology", to: "/product/technology" },
   ],
+  Office: [
+    { label: "Overview", to: "/integrations/office" },
+    { label: "Excel", to: "/integrations/office/excel" },
+    { label: "Word", to: "/integrations/office/word" },
+    { label: "PowerPoint", to: "/integrations/office/powerpoint" },
+  ],
   Modules: [
     { label: "IFRS 16 Leases", to: "/modules/ifrs16" },
     { label: "IAS 16 PP&E", to: "/modules/ias16" },
@@ -20,17 +26,17 @@ const footerLinks = {
   ],
   Resources: [
     { label: "Documentation", to: "/docs/getting-started" },
-    { label: "Getting Started", to: "/docs/getting-started" },
+    { label: "Office Docs", to: "/docs/office-integrations" },
     { label: "Version History", to: "/versions" },
     { label: "Pricing", to: "/pricing" },
-    { label: "Support", to: "/support" },
     { label: "Comparison", to: "/comparison" },
   ],
   Company: [
+    { label: "Who We Serve", to: "/who-we-serve" },
+    { label: "Integrations", to: "/integrations" },
+    { label: "Support", to: "/support" },
     { label: "Contact", to: "/contact" },
     { label: "Request Demo", to: "/contact" },
-    { label: "Who We Serve", to: "/who-we-serve" },
-    { label: "Architecture", to: "/architecture" },
   ],
 };
 
@@ -40,7 +46,7 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-white/10 bg-black/60 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-6">
           <div className="col-span-1 lg:col-span-1">
             <Link to="/" className="flex items-center gap-2 text-xl font-bold">
               <Zap className="h-6 w-6 text-emerald-400" />
@@ -92,14 +98,11 @@ export default function Footer() {
             &copy; {year} IFRS Tool. All rights reserved. Built by Prasana SS.
           </p>
           <div className="flex items-center gap-6">
-            <a href="mailto:prabanajnprasanaacca@outlook.com" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="mailto:prabanajnprasanaacca@outlook.com" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
-              Terms of Service
-            </a>
             <Link to="/product/security" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
               Security
+            </Link>
+            <Link to="/integrations" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
+              Integrations
             </Link>
           </div>
           <div className="flex items-center gap-2 text-xs text-neutral-500">

@@ -34,6 +34,10 @@ import DashboardsPage from './pages/modules/DashboardsPage'
 import ReportStudioPage from './pages/modules/ReportStudioPage'
 import ExcelIntegrationPage from './pages/modules/ExcelIntegrationPage'
 import ProcessWorkflowPage from './pages/modules/ProcessWorkflowPage'
+import OfficeOverview from './pages/integrations/OfficeOverview'
+import ExcelOfficePage from './pages/integrations/ExcelPage'
+import WordPage from './pages/integrations/WordPage'
+import PowerPointPage from './pages/integrations/PowerPointPage'
 import GettingStarted from './pages/docs/GettingStarted'
 import PlatformOverviewDoc from './pages/docs/PlatformOverviewDoc'
 import ModulesDoc from './pages/docs/ModulesDoc'
@@ -63,6 +67,10 @@ import OnboardingCompanySetup from './pages/docs/onboarding/CompanySetup'
 import OnboardingUsers from './pages/docs/onboarding/Users'
 import AdminSecurity from './pages/docs/admin/Security'
 import AdminSettings from './pages/docs/admin/Settings'
+import OfficeIntegrationsOverview from './pages/docs/office-integrations/Overview'
+import OfficeExcelDoc from './pages/docs/office-integrations/Excel'
+import OfficeWordDoc from './pages/docs/office-integrations/Word'
+import OfficePowerPointDoc from './pages/docs/office-integrations/PowerPoint'
 
 function App() {
   return (
@@ -135,6 +143,11 @@ function App() {
             <Route path="/docs/admin/security" element={<AdminSecurity />} />
             <Route path="/docs/admin/settings" element={<AdminSettings />} />
 
+            <Route path="/docs/office-integrations" element={<OfficeIntegrationsOverview />} />
+            <Route path="/docs/office-integrations/excel" element={<OfficeExcelDoc />} />
+            <Route path="/docs/office-integrations/word" element={<OfficeWordDoc />} />
+            <Route path="/docs/office-integrations/powerpoint" element={<OfficePowerPointDoc />} />
+
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/support" element={<Support />} />
             <Route path="/versions" element={<Versions />} />
@@ -142,6 +155,10 @@ function App() {
             <Route path="/comparison" element={<Comparison />} />
             <Route path="/architecture" element={<Technology />} />
             <Route path="/integrations" element={<Integrations />} />
+            <Route path="/integrations/office" element={<OfficeOverview />} />
+            <Route path="/integrations/office/excel" element={<ExcelOfficePage />} />
+            <Route path="/integrations/office/word" element={<WordPage />} />
+            <Route path="/integrations/office/powerpoint" element={<PowerPointPage />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </main>

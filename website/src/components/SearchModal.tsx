@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, ArrowRight, FileText, Layers, BookOpen } from "lucide-react";
+import { Search, X, ArrowRight, FileText, Layers, BookOpen, FileSpreadsheet } from "lucide-react";
 
 interface SearchResult {
   title: string;
@@ -31,6 +31,10 @@ const SEARCH_INDEX: SearchResult[] = [
   { title: "Report Studio", path: "/modules/report-studio", category: "Modules", description: "Financial report builder" },
   { title: "Excel Integration", path: "/modules/excel-integration", category: "Modules", description: "Direct Excel connectivity" },
   { title: "Process / Workflow", path: "/modules/process-workflow", category: "Modules", description: "Automated process workflows" },
+  { title: "Office Integrations", path: "/integrations/office", category: "Office", description: "Excel, Word, and PowerPoint add-ins" },
+  { title: "Excel Integration", path: "/integrations/office/excel", category: "Office", description: "UDF formulas, live edit, drilldown" },
+  { title: "Word Integration", path: "/integrations/office/word", category: "Office", description: "Report tables, tagging, server save" },
+  { title: "PowerPoint Integration", path: "/integrations/office/powerpoint", category: "Office", description: "Data-linked slides and charts" },
   { title: "IFRS 16 Documentation", path: "/docs/ifrs-16", category: "Documentation", description: "IFRS 16 lease accounting documentation" },
   { title: "IFRS 16 Getting Started", path: "/docs/ifrs-16/getting-started", category: "Documentation", description: "Getting started with IFRS 16" },
   { title: "IFRS 16 Lease Creation", path: "/docs/ifrs-16/lease-creation", category: "Documentation", description: "Creating leases in IFRS 16" },
@@ -50,6 +54,10 @@ const SEARCH_INDEX: SearchResult[] = [
   { title: "Security Settings", path: "/docs/admin/security", category: "Documentation", description: "Security configuration" },
   { title: "System Settings", path: "/docs/admin/settings", category: "Documentation", description: "System settings administration" },
   { title: "Getting Started", path: "/docs/getting-started", category: "Documentation", description: "Quick start guide" },
+  { title: "Office Integrations Docs", path: "/docs/office-integrations", category: "Documentation", description: "Office add-in documentation hub" },
+  { title: "Excel Integration Docs", path: "/docs/office-integrations/excel", category: "Documentation", description: "Excel add-in documentation" },
+  { title: "Word Integration Docs", path: "/docs/office-integrations/word", category: "Documentation", description: "Word add-in documentation" },
+  { title: "PowerPoint Integration Docs", path: "/docs/office-integrations/powerpoint", category: "Documentation", description: "PowerPoint add-in documentation" },
   { title: "Pricing", path: "/pricing", category: "Pages", description: "Plans and pricing details" },
   { title: "Support", path: "/support", category: "Pages", description: "Help and support resources" },
   { title: "Version History", path: "/versions", category: "Pages", description: "Release notes and changelog" },
@@ -61,6 +69,7 @@ const CATEGORY_ICONS: Record<string, typeof FileText> = {
   Platform: Layers,
   Standards: BookOpen,
   Modules: FileText,
+  Office: FileSpreadsheet,
   Documentation: BookOpen,
   Pages: Layers,
 };
