@@ -397,7 +397,7 @@ export default function Pricing() {
               Our team can help you find the right plan for your organization. Reach out to discuss your specific needs.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/demo" className="btn-primary inline-flex items-center gap-2">
+              <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
                 Request Demo <ArrowRight className="w-4 h-4" />
               </Link>
               <Link to="/contact" className="btn-secondary inline-flex items-center gap-2">

@@ -45,6 +45,24 @@ import ExcelDoc from './pages/docs/ExcelDoc'
 import AIDoc from './pages/docs/AIDoc'
 import MobileDoc from './pages/docs/MobileDoc'
 import VersionHistoryDoc from './pages/docs/VersionHistoryDoc'
+import IFRS16Overview from './pages/docs/ifrs16/Overview'
+import IFRS16GettingStarted from './pages/docs/ifrs16/GettingStarted'
+import IFRS16LeaseCreation from './pages/docs/ifrs16/LeaseCreation'
+import IFRS16Measurement from './pages/docs/ifrs16/Measurement'
+import IFRS16Events from './pages/docs/ifrs16/Events'
+import IFRS16Journals from './pages/docs/ifrs16/Journals'
+import IFRS16Scenarios from './pages/docs/ifrs16/Scenarios'
+import IFRS16Lessor from './pages/docs/ifrs16/Lessor'
+import ConsolidationOverview from './pages/docs/consolidation/Overview'
+import ConsolidationOwnership from './pages/docs/consolidation/Ownership'
+import ConsolidationICCockpit from './pages/docs/consolidation/ICCockpit'
+import ConsolidationNCI from './pages/docs/consolidation/NCI'
+import ConsolidationStatements from './pages/docs/consolidation/Statements'
+import OnboardingOverview from './pages/docs/onboarding/Overview'
+import OnboardingCompanySetup from './pages/docs/onboarding/CompanySetup'
+import OnboardingUsers from './pages/docs/onboarding/Users'
+import AdminSecurity from './pages/docs/admin/Security'
+import AdminSettings from './pages/docs/admin/Settings'
 
 function App() {
   return (
@@ -94,6 +112,28 @@ function App() {
             <Route path="/docs/ai" element={<AIDoc />} />
             <Route path="/docs/mobile" element={<MobileDoc />} />
             <Route path="/docs/versions" element={<VersionHistoryDoc />} />
+
+            <Route path="/docs/ifrs-16" element={<IFRS16Overview />} />
+            <Route path="/docs/ifrs-16/getting-started" element={<IFRS16GettingStarted />} />
+            <Route path="/docs/ifrs-16/lease-creation" element={<IFRS16LeaseCreation />} />
+            <Route path="/docs/ifrs-16/measurement" element={<IFRS16Measurement />} />
+            <Route path="/docs/ifrs-16/events" element={<IFRS16Events />} />
+            <Route path="/docs/ifrs-16/journals" element={<IFRS16Journals />} />
+            <Route path="/docs/ifrs-16/scenarios" element={<IFRS16Scenarios />} />
+            <Route path="/docs/ifrs-16/lessor" element={<IFRS16Lessor />} />
+
+            <Route path="/docs/consolidation-overview" element={<ConsolidationOverview />} />
+            <Route path="/docs/consolidation/ownership" element={<ConsolidationOwnership />} />
+            <Route path="/docs/consolidation/ic-cockpit" element={<ConsolidationICCockpit />} />
+            <Route path="/docs/consolidation/nci" element={<ConsolidationNCI />} />
+            <Route path="/docs/consolidation/statements" element={<ConsolidationStatements />} />
+
+            <Route path="/docs/onboarding" element={<OnboardingOverview />} />
+            <Route path="/docs/onboarding/company-setup" element={<OnboardingCompanySetup />} />
+            <Route path="/docs/onboarding/users" element={<OnboardingUsers />} />
+
+            <Route path="/docs/admin/security" element={<AdminSecurity />} />
+            <Route path="/docs/admin/settings" element={<AdminSettings />} />
 
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/support" element={<Support />} />

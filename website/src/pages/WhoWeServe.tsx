@@ -220,7 +220,7 @@ export default function WhoWeServe() {
               Join finance teams across industries who trust our platform for their IFRS compliance and consolidation needs.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/demo" className="btn-primary inline-flex items-center gap-2">
+              <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
                 Request Demo <ArrowRight className="w-4 h-4" />
               </Link>
               <Link to="/contact" className="btn-secondary inline-flex items-center gap-2">

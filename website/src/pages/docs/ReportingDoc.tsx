@@ -101,7 +101,7 @@ export default function ReportingDoc() {
         <h2 className="text-xl font-bold text-white mb-4">Related Docs</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Link
-            to="/docs/reporting/excel"
+            to="/docs/excel"
             className="glass rounded-xl p-4 hover:border-sea-400/30 transition-all group flex items-start gap-3"
           >
             <ArrowRight className="w-4 h-4 text-sea-400 mt-1 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -113,7 +113,7 @@ export default function ReportingDoc() {
             </div>
           </Link>
           <Link
-            to="/docs/reporting/dashboards"
+            to="/modules/dashboards"
             className="glass rounded-xl p-4 hover:border-sea-400/30 transition-all group flex items-start gap-3"
           >
             <ArrowRight className="w-4 h-4 text-sea-400 mt-1 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />

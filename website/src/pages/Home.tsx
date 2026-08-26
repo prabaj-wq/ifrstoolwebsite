@@ -127,10 +127,10 @@ export default function Home() {
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                <Link to="/demo" className="btn-primary flex items-center gap-2 text-lg">
+                <Link to="/contact" className="btn-primary flex items-center gap-2 text-lg">
                   Request Demo <ArrowRight className="w-5 h-5" />
                 </Link>
-                <Link to="/platform" className="btn-secondary flex items-center gap-2 text-lg">
+                <Link to="/product/platform" className="btn-secondary flex items-center gap-2 text-lg">
                   View Platform <ChevronRight className="w-5 h-5" />
                 </Link>
               </div>
@@ -329,7 +329,7 @@ export default function Home() {
               Join finance teams using IFRS Tool to close faster, report smarter, and stay compliant.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/demo" className="btn-primary flex items-center gap-2 text-lg">
+              <Link to="/contact" className="btn-primary flex items-center gap-2 text-lg">
                 Request Demo <ArrowRight className="w-5 h-5" />
               </Link>
               <Link to="/contact" className="btn-secondary flex items-center gap-2 text-lg">

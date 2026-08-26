@@ -144,7 +144,7 @@ export default function ConsolidationDoc() {
         <h2 className="text-2xl font-bold text-white mb-5">Related Modules</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Link
-            to="/docs/ic-cockpit"
+            to="/modules/ic-cockpit"
             className="glass rounded-xl p-4 hover:border-sea-400/30 transition-all group flex items-start gap-3"
           >
             <ArrowRight className="w-4 h-4 text-sea-400 mt-1 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -156,7 +156,7 @@ export default function ConsolidationDoc() {
             </div>
           </Link>
           <Link
-            to="/docs/fx-currency"
+            to="/modules/fx-currency"
             className="glass rounded-xl p-4 hover:border-sea-400/30 transition-all group flex items-start gap-3"
           >
             <ArrowRight className="w-4 h-4 text-sea-400 mt-1 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -168,7 +168,7 @@ export default function ConsolidationDoc() {
             </div>
           </Link>
           <Link
-            to="/docs/nci"
+            to="/modules/nci"
             className="glass rounded-xl p-4 hover:border-sea-400/30 transition-all group flex items-start gap-3"
           >
             <ArrowRight className="w-4 h-4 text-sea-400 mt-1 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -180,7 +180,7 @@ export default function ConsolidationDoc() {
             </div>
           </Link>
           <Link
-            to="/docs/goodwill"
+            to="/modules/goodwill"
             className="glass rounded-xl p-4 hover:border-sea-400/30 transition-all group flex items-start gap-3"
           >
             <ArrowRight className="w-4 h-4 text-sea-400 mt-1 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />

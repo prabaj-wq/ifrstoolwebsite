@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, Search, Zap } from 'lucide-react';
+import MegaMenu from './MegaMenu';
 
 interface NavItem { label: string; path: string; }
 interface DropdownItem { label: string; path: string; columns?: boolean; }
@@ -16,24 +17,22 @@ const productItems: DropdownItem[] = [
 ];
 
 const moduleItems: DropdownItem[] = [
-  { label: 'IFRS 16 Leases', path: '/modules/ifrs16', columns: true },
-  { label: 'IAS 16 PP&E', path: '/modules/ias16', columns: true },
-  { label: 'Asset Register', path: '/modules/asset-register', columns: true },
-  { label: 'Journals', path: '/modules/journals', columns: true },
-  { label: 'Consolidation', path: '/modules/consolidation', columns: true },
-  { label: 'IC Cockpit', path: '/modules/ic-cockpit', columns: true },
-  { label: 'Ownership / OSR', path: '/modules/ownership-osr', columns: true },
-  { label: 'NCI', path: '/modules/nci', columns: true },
-  { label: 'Goodwill', path: '/modules/goodwill', columns: true },
-  { label: 'FX / Currency', path: '/modules/fx-currency', columns: true },
-  { label: 'Dashboards', path: '/modules/dashboards', columns: true },
-  { label: 'Report Studio', path: '/modules/report-studio', columns: true },
-  { label: 'Excel Integration', path: '/modules/excel-integration', columns: true },
-  { label: 'Process / Workflow', path: '/modules/process-workflow', columns: true },
+  { label: 'IFRS 16 Leases', path: '/modules/ifrs16' },
+  { label: 'IAS 16 PP&E', path: '/modules/ias16' },
+  { label: 'Asset Register', path: '/modules/asset-register' },
+  { label: 'Journals', path: '/modules/journals' },
+  { label: 'IC Cockpit', path: '/modules/ic-cockpit' },
+  { label: 'Ownership / OSR', path: '/modules/ownership-osr' },
+  { label: 'NCI', path: '/modules/nci' },
+  { label: 'Goodwill', path: '/modules/goodwill' },
+  { label: 'FX / Currency', path: '/modules/fx-currency' },
+  { label: 'Dashboards', path: '/modules/dashboards' },
+  { label: 'Report Studio', path: '/modules/report-studio' },
+  { label: 'Excel Integration', path: '/modules/excel-integration' },
+  { label: 'Process / Workflow', path: '/modules/process-workflow' },
 ];
 
 const navLinks: NavItem[] = [
-  { label: 'Home', path: '/' },
   { label: 'Documentation', path: '/docs/getting-started' },
   { label: 'Pricing', path: '/pricing' },
   { label: 'Support', path: '/support' },
@@ -45,6 +44,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const megaRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -53,7 +54,28 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+  useEffect(() => { setMobileOpen(false); setMegaOpen(false); }, [location.pathname]);
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMegaOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (megaRef.current && !megaRef.current.contains(e.target as Node)) {
+        setMegaOpen(false);
+      }
+    };
+    if (megaOpen) document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [megaOpen]);
 
   const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + '/');
 
@@ -65,15 +87,13 @@ export default function Navbar() {
       <AnimatePresence>
         {openDropdown === label && (
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }}
-            className={`absolute top-full left-0 mt-2 bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-xl shadow-2xl py-2 ${items.length > 8 ? 'w-[520px]' : 'w-64'}`}>
-            <div className={items.length > 8 ? 'grid grid-cols-2' : ''}>
-              {items.map(item => (
-                <Link key={item.path} to={item.path} onClick={() => setOpenDropdown(null)}
-                  className={`block px-4 py-2.5 text-sm hover:bg-white/5 transition-colors ${isActive(item.path) ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+            className="absolute top-full left-0 mt-2 bg-gray-900/95 backdrop-blur-xl border border-gray-800 rounded-xl shadow-2xl py-2 w-64">
+            {items.map(item => (
+              <Link key={item.path} to={item.path} onClick={() => setOpenDropdown(null)}
+                className={`block px-4 py-2.5 text-sm hover:bg-white/5 transition-colors ${isActive(item.path) ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>
+                {item.label}
+              </Link>
+            ))}
           </motion.div>
         )}
       </AnimatePresence>
@@ -116,7 +136,15 @@ export default function Navbar() {
             <Link to="/" className={`text-sm transition-colors ${isActive('/') ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>Home</Link>
             {renderDropdown('Product', productItems)}
             {renderDropdown('Modules', moduleItems)}
-            {navLinks.filter(l => !['Home'].includes(l.label)).map(link => (
+            <div className="relative" ref={megaRef} onMouseEnter={() => setMegaOpen(true)} onMouseLeave={() => setMegaOpen(false)}>
+              <button
+                onClick={() => setMegaOpen(!megaOpen)}
+                className={`flex items-center gap-1 text-sm transition-colors ${isActive('/modules/consolidation') || isActive('/modules/ownership-osr') || isActive('/modules/ic-cockpit') || isActive('/modules/nci') || isActive('/modules/goodwill') || isActive('/modules/fx-currency') ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>
+                Consolidation <ChevronDown className={`w-3.5 h-3.5 transition-transform ${megaOpen ? 'rotate-180' : ''}`} />
+              </button>
+              <MegaMenu isOpen={megaOpen} onClose={() => setMegaOpen(false)} />
+            </div>
+            {navLinks.map(link => (
               <Link key={link.path} to={link.path}
                 className={`text-sm transition-colors ${isActive(link.path) ? 'text-[#14b89e]' : 'text-gray-300 hover:text-white'}`}>
                 {link.label}
@@ -153,7 +181,15 @@ export default function Navbar() {
               <Link to="/" className={`block py-2.5 text-sm ${isActive('/') ? 'text-[#14b89e]' : 'text-gray-300'}`}>Home</Link>
               <MobileAccordion label="Product" items={productItems} />
               <MobileAccordion label="Modules" items={moduleItems} />
-              {navLinks.filter(l => l.label !== 'Home').map(link => (
+              <MobileAccordion label="Consolidation" items={[
+                { label: 'Overview', path: '/modules/consolidation' },
+                { label: 'Ownership / OSR', path: '/modules/ownership-osr' },
+                { label: 'IC Cockpit', path: '/modules/ic-cockpit' },
+                { label: 'Goodwill', path: '/modules/goodwill' },
+                { label: 'NCI', path: '/modules/nci' },
+                { label: 'FX / Currency', path: '/modules/fx-currency' },
+              ]} />
+              {navLinks.map(link => (
                 <Link key={link.path} to={link.path}
                   className={`block py-2.5 text-sm ${isActive(link.path) ? 'text-[#14b89e]' : 'text-gray-300'}`}>
                   {link.label}

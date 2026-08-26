@@ -155,7 +155,7 @@ export default function IFRS16Doc() {
           can work with the data offline or combine it with other spreadsheets.
         </p>
         <Link
-          to="/docs/integrations/excel"
+          to="/modules/excel-integration"
           className="glass rounded-xl p-4 hover:border-sea-400/30 transition-all group inline-flex items-start gap-3"
         >
           <ArrowRight className="w-4 h-4 text-sea-400 mt-1 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />

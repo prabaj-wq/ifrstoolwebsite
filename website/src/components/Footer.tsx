@@ -92,10 +92,10 @@ export default function Footer() {
             &copy; {year} IFRS Tool. All rights reserved. Built by Prasana SS.
           </p>
           <div className="flex items-center gap-6">
-            <a href="#" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
+            <a href="mailto:prabanajnprasanaacca@outlook.com" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
               Privacy Policy
             </a>
-            <a href="#" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
+            <a href="mailto:prabanajnprasanaacca@outlook.com" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">
               Terms of Service
             </a>
             <Link to="/product/security" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors">

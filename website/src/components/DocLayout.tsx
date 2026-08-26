@@ -17,36 +17,53 @@ const sidebarSections = [
     ],
   },
   {
-    title: 'PLATFORM',
+    title: 'ONBOARDING',
     items: [
-      { name: 'Modules Overview', path: '/docs/modules' },
-      { name: 'Security', path: '/docs/security' },
-      { name: 'Mobile', path: '/docs/mobile' },
+      { name: 'Onboarding Overview', path: '/docs/onboarding' },
+      { name: 'Company Setup', path: '/docs/onboarding/company-setup' },
+      { name: 'Users & Permissions', path: '/docs/onboarding/users' },
+    ],
+  },
+  {
+    title: 'IFRS 16 LEASES',
+    items: [
+      { name: 'Overview', path: '/docs/ifrs-16' },
+      { name: 'Getting Started', path: '/docs/ifrs-16/getting-started' },
+      { name: 'Lease Creation', path: '/docs/ifrs-16/lease-creation' },
+      { name: 'Measurement', path: '/docs/ifrs-16/measurement' },
+      { name: 'Events & Modifications', path: '/docs/ifrs-16/events' },
+      { name: 'Journals & Reporting', path: '/docs/ifrs-16/journals' },
+      { name: 'Scenarios', path: '/docs/ifrs-16/scenarios' },
+      { name: 'Lessor Accounting', path: '/docs/ifrs-16/lessor' },
+    ],
+  },
+  {
+    title: 'CONSOLIDATION',
+    items: [
+      { name: 'Overview', path: '/docs/consolidation-overview' },
+      { name: 'Ownership & OSR', path: '/docs/consolidation/ownership' },
+      { name: 'IC Cockpit', path: '/docs/consolidation/ic-cockpit' },
+      { name: 'NCI', path: '/docs/consolidation/nci' },
+      { name: 'Financial Statements', path: '/docs/consolidation/statements' },
     ],
   },
   {
     title: 'MODULES',
     items: [
-      { name: 'IFRS 16', path: '/docs/ifrs16' },
-      { name: 'Consolidation', path: '/docs/consolidation' },
-    ],
-  },
-  {
-    title: 'REPORTING',
-    items: [
-      { name: 'Report Studio', path: '/docs/reporting' },
+      { name: 'Modules Overview', path: '/docs/modules' },
+      { name: 'Consolidation (Legacy)', path: '/docs/consolidation' },
+      { name: 'Reporting', path: '/docs/reporting' },
       { name: 'Excel Integration', path: '/docs/excel' },
-    ],
-  },
-  {
-    title: 'INTELLIGENCE',
-    items: [
       { name: 'AI Assistant', path: '/docs/ai' },
+      { name: 'Security', path: '/docs/security' },
+      { name: 'Mobile', path: '/docs/mobile' },
     ],
   },
   {
     title: 'ADMINISTRATION',
     items: [
+      { name: 'Settings', path: '/docs/admin/settings' },
+      { name: 'Security Settings', path: '/docs/admin/security' },
       { name: 'Version History', path: '/docs/versions' },
     ],
   },
@@ -155,7 +172,7 @@ export default function DocLayout({ children, title }: DocLayoutProps) {
         <main className="flex-1 min-w-0">
           {/* Breadcrumbs */}
           <div className="px-6 py-4 flex items-center gap-2 text-sm text-gray-400 border-b border-white/5">
-            <Link to="/docs" className="hover:text-sea-400 transition-colors">Docs</Link>
+            <Link to="/docs/getting-started" className="hover:text-sea-400 transition-colors">Docs</Link>
             {breadcrumbs.map((crumb, i) => (
               <span key={i} className="flex items-center gap-2">
                 <ChevronRight className="w-3.5 h-3.5" />

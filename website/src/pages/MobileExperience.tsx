@@ -292,7 +292,7 @@ export default function MobileExperience() {
               <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
                 Get Started <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link to="/platform" className="glass-light px-6 py-3 rounded-xl text-gray-300 hover:text-white transition-colors inline-flex items-center gap-2">
+              <Link to="/product/platform" className="glass-light px-6 py-3 rounded-xl text-gray-300 hover:text-white transition-colors inline-flex items-center gap-2">
                 Platform Overview <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
