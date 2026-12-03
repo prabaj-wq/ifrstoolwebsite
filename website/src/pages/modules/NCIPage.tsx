@@ -30,7 +30,7 @@ const ownershipChanges = [
 ]
 
 const integrations = [
-  { module: 'Consolidation Engine', desc: 'NCI runs as a node in the 28-node DAG. Results feed directly into consolidated financial statements.' },
+  { module: 'Consolidation Engine', desc: 'NCI runs as a node in the 31-node DAG. Results feed directly into consolidated financial statements.' },
   { module: 'Journals', desc: 'NCI profit share and equity movement entries posted as auditable journal lines.' },
   { module: 'OSR', desc: 'Ownership Structure Register provides ownership percentages and change events driving NCI calculations.' },
   { module: 'Trial Balance', desc: 'Entity trial balances provide the raw account data for line-by-line NCI computation.' },

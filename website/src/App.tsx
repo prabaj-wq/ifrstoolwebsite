@@ -15,6 +15,7 @@ import Technology from './pages/Technology'
 import Integrations from './pages/Integrations'
 import Modules from './pages/Modules'
 import WhoWeServe from './pages/WhoWeServe'
+import Features from './pages/Features'
 import Pricing from './pages/Pricing'
 import Comparison from './pages/Comparison'
 import Contact from './pages/Contact'
@@ -71,6 +72,7 @@ import OfficeIntegrationsOverview from './pages/docs/office-integrations/Overvie
 import OfficeExcelDoc from './pages/docs/office-integrations/Excel'
 import OfficeWordDoc from './pages/docs/office-integrations/Word'
 import OfficePowerPointDoc from './pages/docs/office-integrations/PowerPoint'
+import OfficeFormulasDoc from './pages/docs/office-integrations/Formulas'
 
 function App() {
   return (
@@ -94,6 +96,8 @@ function App() {
             <Route path="/product/technology" element={<Technology />} />
 
             <Route path="/modules" element={<Modules />} />
+
+            <Route path="/features" element={<Features />} />
             <Route path="/modules/ifrs16" element={<IFRS16Page />} />
             <Route path="/modules/ias16" element={<IAS16Page />} />
             <Route path="/modules/asset-register" element={<AssetRegisterPage />} />
@@ -147,6 +151,7 @@ function App() {
             <Route path="/docs/office-integrations/excel" element={<OfficeExcelDoc />} />
             <Route path="/docs/office-integrations/word" element={<OfficeWordDoc />} />
             <Route path="/docs/office-integrations/powerpoint" element={<OfficePowerPointDoc />} />
+            <Route path="/docs/office-integrations/formulas" element={<OfficeFormulasDoc />} />
 
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/support" element={<Support />} />

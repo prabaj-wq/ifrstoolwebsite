@@ -79,7 +79,7 @@ const integrationModules = [
 ]
 
 const faqItems = [
-  { q: 'How many event types does the OSR support?', a: '30+ event types covering acquisitions, disposals, step acquisitions, deconsolidations, mergers, capital changes, and ownership transitions — all with correct IFRS treatment.' },
+  { q: 'How many event types does the OSR support?', a: '30 event types covering acquisitions, disposals, step acquisitions, deconsolidations, mergers, capital changes, and ownership transitions — all with correct IFRS treatment.' },
   { q: 'Can I preview journal entries before committing?', a: 'Yes. The preview engine shows all proposed journal entries, equity impacts, and goodwill calculations before any changes are committed.' },
   { q: 'What happens during a step acquisition?', a: 'Previously held equity interest is remeasured at fair value with a gain or loss recognised in profit or loss. The new total consideration determines goodwill or bargain purchase.' },
   { q: 'How does event chain tracking work?', a: 'Each event links to the previous ownership state. You can trace the complete history of ownership changes, see cumulative equity impacts, and audit every transition.' },
@@ -106,7 +106,7 @@ export default function OwnershipOSRPage() {
               <span className="gradient-text">Register</span>
             </h1>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto mb-8">
-              30+ event types for every ownership change scenario — acquisition, disposal, step-up, merger,
+              30 event types for every ownership change scenario — acquisition, disposal, step-up, merger,
               deconsolidation — with IFRS 3 compliant goodwill calculation, event chain tracking, and
               automatic journal posting to consolidation.
             </p>
@@ -132,7 +132,7 @@ export default function OwnershipOSRPage() {
                   auditable journal entries to the consolidation engine.
                 </p>
                 <ul className="space-y-2 text-sm text-gray-400">
-                  {['30+ event types with IFRS compliance', 'Full and Non-Full goodwill methods', 'Event chain with complete audit trail', 'Preview before commit workflow'].map((item) => (
+                  {['30 event types with IFRS compliance', 'Full and Non-Full goodwill methods', 'Event chain with complete audit trail', 'Preview before commit workflow'].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-sea-400 flex-shrink-0" />{item}
                     </li>

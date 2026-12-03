@@ -53,7 +53,7 @@ function StatCounter({ value, suffix, label }: { value: number; suffix: string; 
 
 const platformCards = [
   { icon: BookOpen, title: 'IFRS Compliance', desc: 'IFRS 16, 9, 17, 18, IAS 16, 36, 38 — full standard coverage with 500+ lease parameters, NPV, ROU assets, and real-time event tracking.' },
-  { icon: Building2, title: 'Financial Consolidation', desc: 'Multi-entity consolidation with a 28-node DAG engine, NCI calculations, goodwill, eliminations, and the Ownership Structure Register.' },
+  { icon: Building2, title: 'Financial Consolidation', desc: 'Multi-entity consolidation with a 31-node DAG engine, NCI calculations, goodwill, eliminations, and the Ownership Structure Register.' },
   { icon: Brain, title: 'AI-Powered Intelligence', desc: 'Multi-provider LLM integration, contract analysis, agentic workflows, and an intelligent assistant across your entire platform.' },
   { icon: Monitor, title: 'OS Desktop Environment', desc: 'Desktop-class experience with 15 integrated applications — journals, trial balance, fixed assets, reports, and more.' },
   { icon: FileSpreadsheet, title: 'Report Studio', desc: 'Semantic reporting with a built-in formula engine, Excel & PowerPoint export, and real-time data binding.' },

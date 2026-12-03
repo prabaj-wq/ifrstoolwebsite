@@ -5,13 +5,15 @@ import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
 import InteractiveTile from '../components/InteractiveTile'
 
+const PROMO_RATE = 0.10
+
 const tiers = [
   {
     name: 'Starter',
     description: 'For growing companies beginning their IFRS compliance journey.',
     icon: Zap,
-    monthly: 499,
-    annual: 399,
+    monthly: 998,
+    annual: 798,
     color: 'from-sea-400 to-emerald-500',
     features: [
       { text: '1 company entity', included: true },
@@ -30,20 +32,21 @@ const tiers = [
   },
   {
     name: 'Professional',
-    description: 'For mid-market companies needing full IFRS compliance and AI-powered analytics.',
+    description: 'For mid-market companies needing full IFRS compliance, advanced close and AI-powered analytics.',
     icon: Shield,
-    monthly: 1499,
-    annual: 1199,
+    monthly: 2998,
+    annual: 2398,
     popular: true,
     color: 'from-blue-400 to-cyan-500',
     features: [
       { text: 'Up to 5 company entities', included: true },
       { text: '20 users', included: true },
       { text: 'All modules including IFRS 16 & Consolidation', included: true },
+      { text: 'Advanced close: cash flow, deferred tax, EPS, segment reporting', included: true },
       { text: 'Priority support', included: true },
       { text: 'AI Assistant', included: true },
       { text: 'Report Studio', included: true },
-      { text: 'Excel live edit', included: true },
+      { text: 'Excel live edit + Office add-ins', included: true },
       { text: 'Mobile PWA', included: true },
       { text: 'Custom integrations', included: false },
       { text: 'API access', included: false },
@@ -53,10 +56,10 @@ const tiers = [
   },
   {
     name: 'Enterprise',
-    description: 'For large groups requiring unlimited scale and dedicated support.',
+    description: 'For large groups requiring unlimited scale, Office automation and dedicated support.',
     icon: Building2,
-    monthly: 4999,
-    annual: 3999,
+    monthly: 9998,
+    annual: 7998,
     color: 'from-violet-400 to-purple-500',
     features: [
       { text: 'Unlimited entities', included: true },
@@ -65,8 +68,9 @@ const tiers = [
       { text: 'Dedicated support', included: true },
       { text: 'Custom integrations', included: true },
       { text: 'API access', included: true },
-      { text: 'Advanced AI', included: true },
+      { text: 'Advanced AI + Office MCP automation', included: true },
       { text: 'Multi-entity consolidation', included: true },
+      { text: 'Sign-off, disclosures & certification', included: true },
       { text: 'OS Desktop', included: true },
     ],
   },
@@ -102,7 +106,8 @@ const comparisonCategories = [
     features: [
       { label: 'Core modules (Journals, IAS 16, Assets, Dashboards)', starter: true, professional: true, enterprise: true, custom: true },
       { label: 'IFRS 16 (Leases)', starter: false, professional: true, enterprise: true, custom: true },
-      { label: 'Consolidation', starter: false, professional: true, enterprise: true, custom: true },
+      { label: 'Consolidation + advanced close modules', starter: false, professional: true, enterprise: true, custom: true },
+      { label: 'Sign-off, disclosures & certification', starter: false, professional: true, enterprise: true, custom: true },
       { label: 'Report Studio', starter: false, professional: true, enterprise: true, custom: true },
       { label: 'AI Assistant', starter: false, professional: true, enterprise: true, custom: true },
       { label: 'Advanced AI', starter: false, professional: false, enterprise: true, custom: true },
@@ -114,6 +119,8 @@ const comparisonCategories = [
     features: [
       { label: 'Excel export', starter: true, professional: true, enterprise: true, custom: true },
       { label: 'Excel live edit', starter: false, professional: true, enterprise: true, custom: true },
+      { label: 'Excel + Word + PowerPoint add-ins', starter: false, professional: true, enterprise: true, custom: true },
+      { label: 'Office MCP agent automation', starter: false, professional: false, enterprise: true, custom: true },
       { label: 'Mobile PWA', starter: false, professional: true, enterprise: true, custom: true },
       { label: 'API access', starter: false, professional: false, enterprise: true, custom: true },
     ],
@@ -144,7 +151,11 @@ const faqs = [
   },
   {
     q: 'What is the annual savings?',
-    a: 'Annual billing saves 20% compared to monthly billing across all tiers.',
+    a: 'Annual billing saves 20% compared to monthly billing across all tiers, and the 10% launch discount is applied on top of the annual rate.',
+  },
+  {
+    q: 'How does the 10% discount work?',
+    a: 'Every published plan price currently includes a 10% launch discount. The discounted rate is what you pay — the crossed-out figure is the standard list price. The discount applies to both monthly and annual billing.',
   },
   {
     q: 'What support is included?',
@@ -171,10 +182,14 @@ export default function Pricing() {
   const [annual, setAnnual] = useState(true)
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null)
 
-  const displayTiers = tiers.map((t) => ({
-    ...t,
-    displayPrice: t.monthly !== null ? (annual ? t.annual! : t.monthly) : null,
-  }))
+  const displayTiers = tiers.map((t) => {
+    const listPrice = t.monthly !== null ? (annual ? t.annual! : t.monthly) : null
+    return {
+      ...t,
+      listPrice,
+      displayPrice: listPrice !== null ? Math.round(listPrice * (1 - PROMO_RATE)) : null,
+    }
+  })
 
   return (
     <div className="pt-28 pb-24">
@@ -212,6 +227,9 @@ export default function Pricing() {
               <span className="text-xs px-2 py-0.5 rounded-full bg-sea-400/20 text-sea-300">Save 20%</span>
             </button>
           </div>
+          <p className="text-xs text-gray-500 mt-3">
+            All plans include a 10% launch discount — applied automatically at checkout.
+          </p>
         </AnimatedSection>
 
         {/* Pricing Cards */}
@@ -239,29 +257,41 @@ export default function Pricing() {
 
                 <div className="mb-4">
                   {tier.displayPrice !== null ? (
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-sm text-gray-400">$</span>
-                      <AnimatePresence mode="wait">
-                        <motion.span
-                          key={annual ? 'annual' : 'monthly'}
-                          initial={{ y: 10, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          exit={{ y: -10, opacity: 0 }}
-                          className="text-4xl font-bold text-white"
-                        >
-                          {tier.displayPrice.toLocaleString()}
-                        </motion.span>
-                      </AnimatePresence>
-                      <span className="text-sm text-gray-400">/mo</span>
-                    </div>
+                    <>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/20">
+                          10% launch discount
+                        </span>
+                      </div>
+                      <div className="flex items-baseline gap-2">
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-sm text-gray-400">$</span>
+                          <AnimatePresence mode="wait">
+                            <motion.span
+                              key={annual ? 'annual' : 'monthly'}
+                              initial={{ y: 10, opacity: 0 }}
+                              animate={{ y: 0, opacity: 1 }}
+                              exit={{ y: -10, opacity: 0 }}
+                              className="text-4xl font-bold text-white"
+                            >
+                              {tier.displayPrice.toLocaleString()}
+                            </motion.span>
+                          </AnimatePresence>
+                          <span className="text-sm text-gray-400">/mo</span>
+                        </div>
+                        <span className="text-sm text-gray-500 line-through">
+                          ${tier.listPrice!.toLocaleString()}
+                        </span>
+                      </div>
+                    </>
                   ) : (
                     <div className="text-4xl font-bold text-white">Custom</div>
                   )}
                   <p className="text-xs text-gray-500 mt-1">
-                    {tier.monthly !== null
+                    {tier.displayPrice !== null
                       ? annual
-                        ? `Billed $${(tier.annual! * 12).toLocaleString()}/year`
-                        : 'Billed monthly'
+                        ? `Billed $${(tier.displayPrice * 12).toLocaleString()}/year after 10% discount`
+                        : 'Billed monthly after 10% discount'
                       : 'Contact sales for pricing'}
                   </p>
                 </div>

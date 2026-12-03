@@ -58,6 +58,7 @@ const SEARCH_INDEX: SearchResult[] = [
   { title: "Excel Integration Docs", path: "/docs/office-integrations/excel", category: "Documentation", description: "Excel add-in documentation" },
   { title: "Word Integration Docs", path: "/docs/office-integrations/word", category: "Documentation", description: "Word add-in documentation" },
   { title: "PowerPoint Integration Docs", path: "/docs/office-integrations/powerpoint", category: "Documentation", description: "PowerPoint add-in documentation" },
+  { title: "Formulas & Auto-Update", path: "/docs/office-integrations/formulas", category: "Documentation", description: "Formula types, auto-update and AI assistance" },
   { title: "Pricing", path: "/pricing", category: "Pages", description: "Plans and pricing details" },
   { title: "Support", path: "/support", category: "Pages", description: "Help and support resources" },
   { title: "Version History", path: "/versions", category: "Pages", description: "Release notes and changelog" },

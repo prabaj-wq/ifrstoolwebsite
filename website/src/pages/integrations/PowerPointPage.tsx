@@ -52,6 +52,11 @@ const capabilities = [
     icon: Save,
   },
   {
+    name: 'Formula Auto-Update',
+    desc: 'Inline formula tags auto-evaluate when Excel source values change. One-click refresh for all slides.',
+    icon: RefreshCw,
+  },
+  {
     name: 'AI Assistant',
     desc: 'AI task pane integrated for contextual help. Ask about your data while building presentations.',
     icon: Zap,
@@ -76,20 +81,28 @@ const objectTypes = [
 
 const ribbonGroups = [
   {
-    name: 'Login & Config',
-    items: ['Login', 'Logout', 'Config Window', 'FY/Period/Scenario selectors'],
+    name: 'General',
+    items: ['Login', 'Logout', 'Servers', 'AI Assistant', 'Settings', 'Update Suite', 'Help'],
   },
   {
     name: 'Insert',
-    items: ['Report Table Inserter', 'Report Object Inserter', 'Cell Inserter', 'Create Object', 'Tag Text'],
+    items: ['Objects in Excel', 'Insert Cell', 'Create Object', 'Insert Pages', 'Tag Inline Text', 'Convert to Object', 'Insert Chart', 'Save Block', 'Insert Block'],
+  },
+  {
+    name: 'Objects',
+    items: ['Link to Excel', 'Object Slider', 'AutoMap', 'Bulk Tagger', 'Object Manager', 'Source Manager', 'Locate in Excel', 'Template Editor', 'Tag Header', 'Generate ToC'],
   },
   {
     name: 'Update',
-    items: ['Update Slide', 'Update All Slides', 'Object Manager', 'Bulk Source Changer'],
+    items: ['Update', 'Current Slide', 'All Slides'],
   },
   {
-    name: 'File',
-    items: ['Save to Server', 'Open from Server', 'Locate in Excel', 'Template Editor', 'Help'],
+    name: 'Audit',
+    items: ['Tag Pending', 'Remind Me', 'Export Audit'],
+  },
+  {
+    name: 'Collaboration',
+    items: ['Save to Server', 'Open Reports'],
   },
 ]
 
@@ -102,6 +115,28 @@ const engineFeatures = [
   'Format snapshots for preservation',
   'Copy-paste normalization',
   'OneDrive/SharePoint path resolution',
+  'Bulk source changes across all tagged objects',
+]
+
+const advancedTools = [
+  'Block Library — reusable slide blocks',
+  'Table of Contents Generator',
+  'Auto-Map — automatic object mapping',
+  'Bulk Tagger — tag many shapes at once',
+  'Bulk Source Changer — repoint data sources',
+  'Object Slider — adjust object properties',
+  'Tag Header — header/footer tagging',
+  'Insert Pages — add templated pages',
+  'Chart Generator — data-linked charts',
+  'Data Visualization window',
+  'Template Editor — reusable templates',
+  'Report Navigator — browse saved reports',
+  'Remind Me — task reminders',
+  'Export Audit — audit export to Excel/PDF',
+  'Locate in Excel — find source cells',
+  'Convert to Object — promote shapes',
+  'Floating link/connect buttons',
+  'Inline tag float window',
 ]
 
 const faqItems = [
@@ -152,10 +187,10 @@ export default function PowerPointPage() {
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { val: '8', label: 'Core Features' },
+                  { val: '9', label: 'Core Capabilities' },
                   { val: '5', label: 'Object Types' },
-                  { val: '4', label: 'Ribbon Groups' },
-                  { val: '7.4K', label: 'Engine Lines' },
+                  { val: '6', label: 'Ribbon Groups' },
+                  { val: '1-click', label: 'All-Slides Refresh' },
                 ].map((s) => (
                   <div key={s.label} className="text-center glass-light rounded-xl p-3">
                     <div className="text-xl font-bold gradient-text">{s.val}</div>
@@ -278,9 +313,9 @@ export default function PowerPointPage() {
         <AnimatedSection className="mb-20">
           <h2 className="text-3xl font-bold text-white mb-3 text-center">Ribbon UI</h2>
           <p className="text-gray-400 text-center max-w-xl mx-auto mb-10">
-            Full custom Ribbon with Login, Insert, Update, and File groups.
+            Full custom Ribbon with General, Insert, Objects, Update, Audit, and Collaboration groups.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {ribbonGroups.map((group, i) => (
               <AnimatedSection key={group.name} delay={i * 0.08}>
                 <div className="glass-card rounded-xl p-5 h-full">
@@ -296,6 +331,24 @@ export default function PowerPointPage() {
                 </div>
               </AnimatedSection>
             ))}
+          </div>
+        </AnimatedSection>
+
+        {/* Advanced Tools */}
+        <AnimatedSection className="mb-20">
+          <h2 className="text-3xl font-bold text-white mb-3 text-center">Advanced Tools</h2>
+          <p className="text-gray-400 text-center max-w-xl mx-auto mb-10">
+            Additional ribbon tools for productivity, auditing, and template reuse.
+          </p>
+          <div className="glass-card rounded-3xl p-8 sm:p-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {advancedTools.map((tool) => (
+                <div key={tool} className="flex items-start gap-2 text-sm text-gray-300">
+                  <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                  {tool}
+                </div>
+              ))}
+            </div>
           </div>
         </AnimatedSection>
 
@@ -328,6 +381,33 @@ export default function PowerPointPage() {
                 </AnimatePresence>
               </div>
             ))}
+          </div>
+        </AnimatedSection>
+
+        {/* Closed-Cycle Impact */}
+        <AnimatedSection className="mb-20">
+          <div className="glass-card rounded-3xl p-8 sm:p-10">
+            <div className="text-center mb-8">
+              <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Closed-Cycle Reduction</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2 mb-3">Board decks that can never be stale.</h2>
+              <p className="text-gray-400 max-w-2xl mx-auto text-sm">
+                Every chart, table and KPI is tagged to its source. Pull the final numbers after sign-off,
+                refresh all slides once, and a versioned deck is ready — no manual screenshot updates.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              {[
+                { title: 'No re-keying', desc: 'Figures update in place; commentary stays untouched.' },
+                { title: 'All-slides refresh', desc: 'One click refreshes every tagged object across the deck.' },
+                { title: 'Format preserved', desc: 'Styling snapshots survive refreshes; tables re-fit automatically.' },
+                { title: 'Review & audit', desc: 'Tag pending, reminders, audit export and versioned server save.' },
+              ].map((item) => (
+                <div key={item.title} className="glass-light rounded-xl p-4">
+                  <h4 className="text-sm font-bold text-white mb-1.5">{item.title}</h4>
+                  <p className="text-xs text-gray-400 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </AnimatedSection>
 

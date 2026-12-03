@@ -25,8 +25,8 @@ const categories = [
   {
     id: 'consolidation', label: 'Consolidation', icon: <Layers className="w-4 h-4" />,
     modulePath: '/modules/consolidation', docsPath: '/docs/consolidation-overview',
-    description: '28-node DAG engine for group consolidation with automated eliminations, journal posting, and multi-entity statements.',
-    features: ['28-node DAG engine', 'Automated IC eliminations', 'Multi-level group hierarchies', 'Audit trail'],
+    description: '31-node DAG engine for group consolidation with automated eliminations, journal posting, and multi-entity statements.',
+    features: ['31-node DAG engine', 'Automated IC eliminations', 'Multi-level group hierarchies', 'Audit trail'],
   },
   {
     id: 'journals', label: 'Journals', icon: <FileText className="w-4 h-4" />,

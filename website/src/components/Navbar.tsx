@@ -11,6 +11,7 @@ interface DropdownItem { label: string; path: string; columns?: boolean; }
 
 const productItems: DropdownItem[] = [
   { label: 'Platform Overview', path: '/product/platform' },
+  { label: 'All Features', path: '/features' },
   { label: 'OS Desktop', path: '/product/os-desktop' },
   { label: 'AI Assistant', path: '/product/ai' },
   { label: 'Mobile Experience', path: '/product/mobile' },

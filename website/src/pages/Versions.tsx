@@ -129,7 +129,7 @@ const versions: VersionEntry[] = [
         icon: Plus,
         color: 'text-emerald-400',
         items: [
-          'Consolidation 28-node DAG engine',
+          'Consolidation 31-node DAG engine',
           'IC Cockpit elimination workflow',
           'OSR event processing',
         ],

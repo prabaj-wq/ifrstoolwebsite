@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import {
   FileSpreadsheet, FileText, Presentation, ArrowRight, Zap, RefreshCw,
   Shield, Clock, CheckCircle2, ArrowDownRight, Layers, BarChart3
@@ -14,7 +13,7 @@ const officeApps = [
     color: 'from-emerald-400 to-green-500',
     tagline: 'Financial analysis and live data workflows',
     description: 'Native add-ins for Excel Online and Desktop. UDF formulas, live edit sessions, drilldown, report templates, and bidirectional data sync.',
-    capabilities: ['Custom UDF functions', 'Live edit sessions', 'Drilldown on double-click', 'Report designer', 'IFRS 16 lease schedules', 'Column-level locking'],
+    capabilities: ['Custom UDF functions', 'Live edit sessions with column locking', 'Double-click drilldown', 'Advanced report designer', 'IFRS 16 lease schedules', 'Language & tag tooling'],
     addins: ['Office.js Task Pane', 'ExcelDNA .NET Ribbon'],
   },
   {
@@ -23,8 +22,8 @@ const officeApps = [
     icon: FileText,
     color: 'from-blue-400 to-cyan-500',
     tagline: 'Document and report workflows',
-    description: '.NET Word add-in with bookmark-based object management, inline tagging, Excel data linking, and server save/open for financial narrative reporting.',
-    capabilities: ['Insert report tables', 'Tag text inline', 'Object update from Excel', 'Template engine', 'Save to server', 'Bookmark management'],
+    description: '.NET Word add-in with bookmark-based object management, inline tagging, Excel data linking, audit workflow, and server save/open for financial narrative reporting.',
+    capabilities: ['Insert report tables & charts', 'Inline tag formulas', 'AutoMap & bulk tagging', 'Block library', 'Audit & collaboration', 'Server save & open'],
     addins: ['.NET COM Ribbon'],
   },
   {
@@ -33,8 +32,8 @@ const officeApps = [
     icon: Presentation,
     color: 'from-orange-400 to-amber-500',
     tagline: 'Presentation and management reporting workflows',
-    description: '.NET PowerPoint add-in for inserting data-linked tables, charts, and shapes. Auto-refresh slides from Excel sources. Board-ready presentations.',
-    capabilities: ['Insert report tables', 'Data-linked charts', 'Shape tagging', 'Auto-update slides', 'Template editor', 'Save to server'],
+    description: '.NET PowerPoint add-in for inserting data-linked tables, charts, and shapes. Auto-refresh slides from Excel sources, generate a table of contents, and save versioned decks.',
+    capabilities: ['Insert report tables & charts', 'Shape & inline tagging', 'AutoMap & bulk tagging', 'Table of contents generator', 'Audit & collaboration', 'Versioned server save'],
     addins: ['.NET COM Ribbon'],
   },
 ]
@@ -65,12 +64,20 @@ const comparisonData = [
   { capability: 'Object Update from Source', excel: true, word: true, powerpoint: true },
   { capability: 'Save to Server', excel: true, word: true, powerpoint: true },
   { capability: 'AI Assistant', excel: true, word: true, powerpoint: true },
+  { capability: 'Formula Auto-Update', excel: true, word: true, powerpoint: true },
   { capability: 'Template Save/Load', excel: true, word: true, powerpoint: true },
   { capability: 'Column-Level Locking', excel: true, word: false, powerpoint: false },
   { capability: 'Batch Data Loading', excel: true, word: false, powerpoint: false },
   { capability: 'Region-Specific Formatting', excel: true, word: false, powerpoint: false },
   { capability: 'SharePoint Integration', excel: false, word: true, powerpoint: true },
   { capability: 'Excel Source Linking', excel: false, word: true, powerpoint: true },
+  { capability: 'Inline tag formulas (SUM/IF)', excel: false, word: true, powerpoint: true },
+  { capability: 'AutoMap & Bulk Tagger', excel: false, word: true, powerpoint: true },
+  { capability: 'Reusable block library', excel: false, word: true, powerpoint: true },
+  { capability: 'Table of contents generator', excel: false, word: false, powerpoint: true },
+  { capability: 'Audit & collaboration workflow', excel: false, word: true, powerpoint: true },
+  { capability: 'Bulk table auto-fit & margins', excel: false, word: true, powerpoint: true },
+  { capability: 'One-click Update Suite', excel: true, word: true, powerpoint: true },
 ]
 
 export default function OfficeOverview() {
@@ -267,6 +274,75 @@ export default function OfficeOverview() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </AnimatedSection>
+
+        {/* Closed-Cycle Impact */}
+        <AnimatedSection className="mb-20">
+          <div className="glass-card rounded-3xl p-8 sm:p-10">
+            <div className="text-center mb-8">
+              <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Closed-Cycle Reduction</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2 mb-3">The output layer of your shortened close</h2>
+              <p className="text-gray-400 max-w-2xl mx-auto text-sm">
+                Every add-in reads the same consolidated source. When a number changes in the ledger,
+                Excel recalculates, and Word and PowerPoint update in place — no second copy to maintain.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              {[
+                { title: 'No re-keying', desc: 'Numbers flow from the ledger into Office documents; nobody retypes totals.' },
+                { title: 'One-click refresh', desc: 'Word pages, PowerPoint slides and Excel sheets update from the same source on demand.' },
+                { title: 'No stale board pack', desc: 'Final figures are pulled after the last adjustment and sign-off, not before.' },
+                { title: 'Auditable lineage', desc: 'Every Office object traces back to its source account, period and scenario.' },
+              ].map((item) => (
+                <div key={item.title} className="glass-light rounded-xl p-4">
+                  <h4 className="text-sm font-bold text-white mb-1.5">{item.title}</h4>
+                  <p className="text-xs text-gray-400 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </AnimatedSection>
+
+        {/* Office MCP */}
+        <AnimatedSection className="mb-20">
+          <div className="glass-card rounded-3xl p-8 sm:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Agent Automation</span>
+                <h2 className="text-2xl font-bold text-white mt-2 mb-4">Office MCP — drive Office from AI agents</h2>
+                <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                  A secure Model Context Protocol server exposes Office automation to AI agents.
+                  Tools launch apps, read and edit documents, and run controlled Python — so routine
+                  pack-building can run unattended while a human reviews the result.
+                </p>
+                <ul className="space-y-2 text-sm text-gray-300">
+                  {[
+                    'Launch, focus, control and quit Office apps',
+                    'Enumerate installed and running applications',
+                    'Capture screenshots and download images',
+                    'Run controlled Python over Office COM',
+                    'Loopback-only daemon with per-start token; no CORS exposure',
+                  ].map((f) => (
+                    <li key={f} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-sea-400 mt-0.5 flex-shrink-0" />{f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="glass-light rounded-2xl p-6 space-y-3">
+                {[
+                  'Works with Claude Desktop, Cursor and other MCP clients',
+                  'stdio transport plus optional loopback HTTP daemon',
+                  'Combine with live data links so agents refresh real figures',
+                  'Human-in-the-loop: agents propose, reviewers approve',
+                ].map((f) => (
+                  <div key={f} className="flex items-center gap-2 text-sm text-gray-300">
+                    <Zap className="w-4 h-4 text-sea-400 flex-shrink-0" />{f}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </AnimatedSection>

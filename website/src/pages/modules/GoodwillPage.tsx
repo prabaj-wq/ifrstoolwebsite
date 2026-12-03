@@ -30,7 +30,7 @@ const impairmentSteps = [
   { icon: FileText, label: 'Disclose in Notes' },
 ]
 const integrations = [
-  { module: 'Consolidation Engine', desc: 'Goodwill runs as part of the acquisition node in the 28-node DAG, feeding consolidated balance sheet.' },
+  { module: 'Consolidation Engine', desc: 'Goodwill runs as part of the acquisition node in the 31-node DAG, feeding consolidated balance sheet.' },
   { module: 'OSR', desc: 'Ownership Structure Register provides ownership percentages and acquisition dates for goodwill calculations.' },
   { module: 'Journals', desc: 'Goodwill recognition and impairment entries posted as auditable journal lines with full traceability.' },
   { module: 'Net Assets', desc: 'Fair value adjustments to net assets at acquisition are the core input for the goodwill formula.' },

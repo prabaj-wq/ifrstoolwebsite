@@ -54,6 +54,7 @@ const sidebarSections = [
       { name: 'Excel', path: '/docs/office-integrations/excel' },
       { name: 'Word', path: '/docs/office-integrations/word' },
       { name: 'PowerPoint', path: '/docs/office-integrations/powerpoint' },
+      { name: 'Formulas & Auto-Update', path: '/docs/office-integrations/formulas' },
     ],
   },
   {

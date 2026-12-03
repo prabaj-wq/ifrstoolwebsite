@@ -31,6 +31,13 @@ const apps = [
     color: 'text-orange-400',
     description: 'Data-linked tables, charts, shape tagging, auto-update slides, server save.',
   },
+  {
+    name: 'Formulas & Auto-Update',
+    path: '/docs/office-integrations/formulas',
+    icon: FileSpreadsheet,
+    color: 'text-sea-400',
+    description: 'Formula types, inline tags, auto-evaluate, drilldown, and AI assistance.',
+  },
 ]
 
 const overview = [

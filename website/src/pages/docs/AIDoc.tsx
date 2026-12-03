@@ -6,6 +6,7 @@ import {
   FileSignature,
   AlertTriangle,
   ArrowRight,
+  Zap,
 } from 'lucide-react'
 import DocLayout from '../../components/DocLayout'
 
@@ -37,6 +38,13 @@ const capabilities = [
     description:
       'Upload lease agreements, service contracts, or other financial documents. The AI can extract key terms like payment schedules, renewal dates, and rate changes to support IFRS 16 lease recognition or expense analysis.',
     note: 'Contract analysis extracts data points — it does not make accounting decisions. Review extracted data before posting.',
+  },
+  {
+    icon: Zap,
+    title: 'Formula Assistance',
+    description:
+      'The AI pane helps author, explain, and troubleshoot inline formula tags and math expressions used in Office add-ins. Formulas auto-evaluate when linked Excel values change.',
+    note: 'Always verify AI-suggested formulas before using in financial reporting.',
   },
 ]
 

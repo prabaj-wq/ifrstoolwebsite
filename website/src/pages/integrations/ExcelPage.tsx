@@ -43,6 +43,7 @@ const udfFunctions = [
   { fn: '=IFRSTOOL.GET()', params: '8 parameters', desc: 'Pull any financial data — accounts, balances, periods, scenarios' },
   { fn: '=IFRSTOOL.GET.IC()', params: 'IC account', desc: 'Pull intercompany balances and eliminations' },
   { fn: '=IFRSTOOL.GET.OTHER()', params: 'Module data', desc: 'Pull data from non-standard modules' },
+  { fn: '=IFRSTOOL.GET.NOTES()', params: 'Account / entity', desc: 'Pull financial notes and disclosure data' },
   { fn: '=IFRSTOOL.GET.HIERARCHY()', params: 'Hierarchy', desc: 'Pull hierarchical report data' },
   { fn: '=IFRSTOOL.REPORT.GET()', params: 'Report ID', desc: 'Pull Report Studio output' },
   { fn: '=IFRS.ENTITY()', params: 'None', desc: 'Returns currently selected entity' },
@@ -86,20 +87,28 @@ const reportTemplates = [
 
 const ribbonGroups = [
   {
-    name: 'Login & Config',
-    items: ['Login', 'Logout', 'Config Window', 'FY Selector', 'Period Selector', 'Scenario Selector', 'Entity Selector', 'Process Selector'],
+    name: 'Login',
+    items: ['Login', 'Logout', 'Config', 'Update Suite'],
+  },
+  {
+    name: 'Context',
+    items: ['Fiscal Year', 'Period', 'Scenario', 'Process', 'Entity'],
   },
   {
     name: 'Data',
-    items: ['Refresh All', 'Refresh Sheet', 'Load Entities', 'Load Accounts', 'Data Input', 'Live Edit'],
+    items: ['Refresh All', 'Refresh Sheet', 'Load Axes Entities', 'Load Axes Accounts', 'Data Input', 'Edit in Excel', 'Refresh Data', 'Save (Ctrl+S)'],
   },
   {
     name: 'Reports',
     items: ['Insert TB', 'Insert IFRS16 Schedule', 'Lease Schedule Inserter', 'Summary Inserter', 'Insert Notes', 'Reports Navigator', 'Custom Report', 'Save/Load Template', 'Hierarchy Report', 'Advanced Designer', 'Tag Builder', 'Sticky Note'],
   },
   {
+    name: 'Language',
+    items: ['Language Mode', 'Edit Cell', 'Bulk Name Adder', 'Parse Inline Tags'],
+  },
+  {
     name: 'Functions',
-    items: ['AI Assistant', 'Help'],
+    items: ['Move Sheets', 'AI Assistant', 'Help'],
   },
 ]
 
@@ -177,7 +186,7 @@ export default function ExcelPage() {
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { val: '10', label: 'UDF Functions' },
+                  { val: '11', label: 'UDF Functions' },
                   { val: '2', label: 'Add-in Types' },
                   { val: '12', label: 'Export Templates' },
                   { val: '21', label: 'Service Files' },
@@ -200,7 +209,7 @@ export default function ExcelPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
               <div>
                 <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Custom Functions</span>
-                <h2 className="text-2xl font-bold text-white mt-2 mb-4">10 UDF Formulas</h2>
+                <h2 className="text-2xl font-bold text-white mt-2 mb-4">11 UDF Formulas</h2>
                 <p className="text-sm text-gray-400 leading-relaxed mb-4">
                   Type these formulas like any Excel function. They call the backend API,
                   cache results, and auto-recalculate when context changes.
@@ -345,9 +354,9 @@ export default function ExcelPage() {
         <AnimatedSection className="mb-20">
           <h2 className="text-3xl font-bold text-white mb-3 text-center">Ribbon UI</h2>
           <p className="text-gray-400 text-center max-w-xl mx-auto mb-10">
-            Full custom Ribbon with Login, Data, Reports, and Functions groups.
+            Full custom Ribbon with Login, Context, Data, Reports, Language, and Functions groups.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {ribbonGroups.map((group, i) => (
               <AnimatedSection key={group.name} delay={i * 0.08}>
                 <div className="glass-card rounded-xl p-5 h-full">
@@ -446,6 +455,58 @@ export default function ExcelPage() {
                 </AnimatePresence>
               </div>
             ))}
+          </div>
+        </AnimatedSection>
+
+        {/* Unique Differentiators */}
+        <AnimatedSection className="mb-20">
+          <h2 className="text-3xl font-bold text-white mb-4 text-center">What Other Excel Add-ins Don't Do</h2>
+          <p className="text-gray-400 text-center max-w-xl mx-auto mb-10">
+            Most tools pull numbers into a cell. This goes deeper into close, control and downstream output.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              { title: 'Edit server data in Excel', desc: 'Live-edit sessions push validated changes back to the ledger; nothing else in finance lets analysts fix source data in-cell with column locking.' },
+              { title: 'One-click drilldown to source', desc: 'Double-click any figure to open component accounts, transactions, variances and notes — with sticky-note annotations.' },
+              { title: 'Auto-fed consolidation context', desc: 'Entity, period, scenario, process and fiscal year set once drive every formula and refresh.' },
+              { title: 'IFRS-native schedules', desc: 'Insert IFRS 16 lease, trial-balance, hierarchy and report-studio output without rebuilding formulas.' },
+              { title: 'Multilingual reporting', desc: 'Language mode, inline tags, bulk name adding and parsing keep labels correct across languages.' },
+              { title: 'Reusable designer & templates', desc: 'Advanced report designer, hierarchy reports, saved templates and tag builder scale to recurring packs.' },
+            ].map((item, i) => (
+              <AnimatedSection key={item.title} delay={i * 0.05}>
+                <div className="glass-card rounded-xl p-5 h-full">
+                  <h4 className="text-sm font-bold text-white mb-1.5">{item.title}</h4>
+                  <p className="text-xs text-gray-400 leading-relaxed">{item.desc}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </AnimatedSection>
+
+        {/* Closed-Cycle Impact */}
+        <AnimatedSection className="mb-20">
+          <div className="glass-card rounded-3xl p-8 sm:p-10">
+            <div className="text-center mb-8">
+              <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Closed-Cycle Reduction</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2 mb-3">Excel inside the close, not beside it.</h2>
+              <p className="text-gray-400 max-w-2xl mx-auto text-sm">
+                Pull live data, correct source records, recalc, and hand the same workbook to Word and
+                PowerPoint. One refresh propagates a correction across the reporting pack.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              {[
+                { title: 'No re-keying', desc: 'Live UDFs and refresh replace manual exports and paste.' },
+                { title: 'Source correction', desc: 'Live-edit sessions write validated changes back; downstream recalcs.' },
+                { title: 'Reusable templates', desc: 'Save once; refresh each period without rebuilding formulas.' },
+                { title: 'No stale pack', desc: 'Same source feeds Excel, Word and PowerPoint outputs.' },
+              ].map((item) => (
+                <div key={item.title} className="glass-light rounded-xl p-4">
+                  <h4 className="text-sm font-bold text-white mb-1.5">{item.title}</h4>
+                  <p className="text-xs text-gray-400 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </AnimatedSection>
 

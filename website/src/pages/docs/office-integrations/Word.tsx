@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
-  FileText, ArrowRight, CheckCircle2, Table, Tag, RefreshCw,
-  FolderOpen, Save, Zap, Wrench
+  FileText, ArrowRight, CheckCircle2
 } from 'lucide-react'
 import DocLayout from '../../../components/DocLayout'
 

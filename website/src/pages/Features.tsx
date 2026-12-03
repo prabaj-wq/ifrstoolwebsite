@@ -3,7 +3,7 @@ import {
   Layers, FileText, BarChart3, Brain, Workflow, Database, Shield, Globe,
   TrendingUp, Settings, Users, Zap, Lock, GitBranch, Bell, FileSearch,
   PieChart, Calculator, BookOpen, Building2, Briefcase, Target, Cpu,
-  CheckCircle2, ArrowRight
+  CheckCircle2, ArrowRight, RefreshCw
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
@@ -55,6 +55,7 @@ const featureCategories = [
       { icon: FileSearch, name: 'Contract AI Analyzer', details: 'AI-powered contract analysis, risk identification, key term extraction, compliance checking' },
       { icon: TrendingUp, name: 'Lease Intelligence', details: 'AI-powered lease insights, anomaly detection, optimization recommendations' },
       { icon: Zap, name: 'Smart Selector', details: 'AI-assisted entity and data selection for faster reporting and analysis' },
+      { icon: Calculator, name: 'Formula Auto-Update (AI)', details: 'Inline and scalar formulas auto-evaluate when Excel values change; AI pane assists authoring and drilldown' },
     ],
   },
   {
@@ -73,8 +74,20 @@ const featureCategories = [
     features: [
       { icon: BarChart3, name: 'Power BI Integration', details: 'OData APIs, token authentication, metadata discovery, dataset management, pagination' },
       { icon: PieChart, name: 'Qlik Sense/Cloud', details: 'REST Connector v2, auto-generated load scripts, associative model, incremental loads' },
-      { icon: FileText, name: 'Office Add-ins', details: 'Excel (IFRS Pro) with UDF formulas, Word add-in, PowerPoint add-in, WebView2' },
+      { icon: FileText, name: 'Office Add-ins', details: 'ExcelDNA + Office.js Excel, Word .NET COM add-in, PowerPoint .NET COM add-in, inline tag formulas with auto-update, Office MCP agent automation' },
       { icon: Globe, name: 'OData & REST APIs', details: '175+ REST API endpoints, OData protocol support, standard data feed exposure' },
+    ],
+  },
+  {
+    title: 'Closed-Cycle Reduction & Reporting',
+    description: 'The same numbers flow from ledger to board deck — no rebuilding, no re-keying.',
+    features: [
+      { icon: RefreshCw, name: 'One connected cycle', details: 'Capture, consolidate, adjust, report and certify on a single source of truth' },
+      { icon: CheckCircle2, name: 'No manual re-keying', details: 'Excel, Word and PowerPoint read the same consolidated source; refresh in place' },
+      { icon: Layers, name: 'Reusable templates', details: 'Save once; refresh every period without rebuilding structure or formulas' },
+      { icon: Shield, name: 'Sign-off & disclosure', details: 'Digital sign-off, disclosure checklist and period lock before publication' },
+      { icon: GitBranch, name: 'Full audit lineage', details: 'Every statement line traces to its elimination journal and source transaction' },
+      { icon: Zap, name: 'No stale board pack', details: 'Pull final figures after sign-off; refresh all outputs once' },
     ],
   },
   {

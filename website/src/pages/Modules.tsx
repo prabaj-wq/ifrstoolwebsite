@@ -14,7 +14,7 @@ const coreModules = [
   { icon: Calculator, name: 'IAS 16 PP&E', tagline: 'Property, plant & equipment lifecycle management', color: 'from-teal-400 to-cyan-500', route: '/modules/ias16' },
   { icon: BookOpen, name: 'Asset Register', tagline: 'Unified asset tracking with QR codes', color: 'from-emerald-400 to-green-500', route: '/modules/asset-register' },
   { icon: ClipboardList, name: 'Journals', tagline: 'Enterprise journal engine with workflow', color: 'from-violet-400 to-purple-500', route: '/modules/journals' },
-  { icon: Layers, name: 'Consolidation', tagline: '28-node DAG consolidation engine', color: 'from-sea-400 to-emerald-500', route: '/modules/consolidation' },
+  { icon: Layers, name: 'Consolidation', tagline: '31-node DAG consolidation engine', color: 'from-sea-400 to-emerald-500', route: '/modules/consolidation' },
   { icon: GitBranch, name: 'IC Cockpit', tagline: 'Intercompany elimination cockpit', color: 'from-indigo-400 to-violet-500', route: '/modules/ic-cockpit' },
   { icon: Building2, name: 'Ownership / OSR', tagline: 'Ownership structure register', color: 'from-amber-400 to-orange-500', route: '/modules/ownership-osr' },
   { icon: Users, name: 'NCI', tagline: 'Non-controlling interest calculations', color: 'from-rose-400 to-pink-500', route: '/modules/nci' },

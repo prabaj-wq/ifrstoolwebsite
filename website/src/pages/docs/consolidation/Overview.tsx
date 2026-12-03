@@ -51,10 +51,10 @@ const ConsolidationOverview: React.FC = () => {
             </div>
           </section>
 
-          {/* The 28-Node DAG Engine */}
+          {/* The 31-node DAG Engine */}
           <section>
             <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-              The 28-Node DAG Engine
+              The 31-node DAG Engine
             </h2>
             <p className="text-gray-600 dark:text-gray-300 mb-4">
               Under the hood, consolidation runs as a directed acyclic graph of 28 processing nodes.

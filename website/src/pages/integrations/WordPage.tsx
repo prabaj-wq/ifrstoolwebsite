@@ -52,6 +52,12 @@ const capabilities = [
     status: 'available',
   },
   {
+    name: 'Formula Auto-Update',
+    desc: 'Inline tags and math formulas auto-evaluate when linked Excel source values change.',
+    icon: RefreshCw,
+    status: 'available',
+  },
+  {
     name: 'AI Assistant',
     desc: 'AI task pane integrated into Word for contextual help. Ask questions about your financial data while writing reports.',
     icon: Zap,
@@ -68,28 +74,38 @@ const workflowSteps = [
 ]
 
 const objectTypes = [
-  { name: 'Report Table', desc: 'Tabular data from any module — trial balance, IFRS 16 schedules, financial statements', binding: 'Backend API + Excel source' },
+  { name: 'Report Table', desc: 'Tabular data from any module — trial balance, IFRS 16 schedules, financial statements', binding: 'Excel range / server data' },
   { name: 'Cell Value', desc: 'Individual data points — key metrics, KPIs, single account balances', binding: 'Direct cell reference' },
-  { name: 'Inline Tag', desc: 'Dynamic text within paragraphs — dates, amounts, entity names', binding: 'Regex-parsed {{tag}} syntax' },
-  { name: 'Math Formula', desc: 'Calculated values within Word — sums, variances, ratios', binding: 'Computed from tagged data' },
+  { name: 'Inline Tag', desc: 'Dynamic text within paragraphs — dates, amounts, entity names', binding: '{{tag}} syntax' },
+  { name: 'Math Formula', desc: 'Calculated values within Word — sums, variances, ratios', binding: 'SUM / IF over tagged data' },
+  { name: 'Chart', desc: 'Data-linked charts inserted from an Excel or server source', binding: 'Linked chart object' },
+  { name: 'Reusable Block', desc: 'Saved content blocks reused across documents and periods', binding: 'Block library' },
 ]
 
 const ribbonGroups = [
   {
-    name: 'Login & Config',
-    items: ['Login', 'Logout', 'Config Window', 'FY/Period/Scenario selectors'],
+    name: 'General',
+    items: ['Login', 'Logout', 'Servers', 'AI Assistant', 'Settings', 'Update Suite'],
   },
   {
     name: 'Insert',
-    items: ['Insert Table', 'Insert Cell', 'Create Object', 'Tag Text'],
+    items: ['Objects in Excel', 'Insert Cell', 'Create Object', 'Insert Pages', 'Tag Inline Text', 'Convert to Object', 'Insert Chart', 'Save Block', 'Insert Block'],
+  },
+  {
+    name: 'Objects',
+    items: ['Link to Excel', 'Object Slider', 'AutoMap', 'Bulk Tagger', 'Object Manager', 'Source Manager', 'Locate in Excel', 'Template Editor', 'Tag Header'],
   },
   {
     name: 'Update',
-    items: ['Update All', 'Update Active Page', 'Update Selected', 'Object Manager'],
+    items: ['Update', 'Current Page', 'All Pages', 'Auto Adjust', 'Apply Margins'],
   },
   {
-    name: 'File',
-    items: ['Save to Server', 'Open from Server', 'Locate in Excel', 'Help'],
+    name: 'Audit',
+    items: ['Tag Pending', 'Remind Me', 'Export Audit'],
+  },
+  {
+    name: 'Collaboration',
+    items: ['Save to Server', 'Open Reports'],
   },
 ]
 
@@ -151,10 +167,10 @@ export default function WordPage() {
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { val: '8', label: 'Core Features' },
-                  { val: '4', label: 'Object Types' },
-                  { val: '4', label: 'Ribbon Groups' },
-                  { val: '2.2K', label: 'Lines of Code' },
+                  { val: '9', label: 'Core Capabilities' },
+                  { val: '6', label: 'Data Binding Types' },
+                  { val: '6', label: 'Ribbon Groups' },
+                  { val: '1-click', label: 'Refresh All Pages' },
                 ].map((s) => (
                   <div key={s.label} className="text-center glass-light rounded-xl p-3">
                     <div className="text-xl font-bold gradient-text">{s.val}</div>
@@ -193,7 +209,7 @@ export default function WordPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
               <div>
                 <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Object Types</span>
-                <h2 className="text-2xl font-bold text-white mt-2 mb-4">Four Data Binding Types</h2>
+                <h2 className="text-2xl font-bold text-white mt-2 mb-4">Six Data Binding Types</h2>
                 <p className="text-sm text-gray-400 leading-relaxed mb-6">
                   Each object type serves a different reporting need. Tables for structured data,
                   cells for individual values, tags for inline text, and formulas for calculations.
@@ -245,9 +261,9 @@ export default function WordPage() {
         <AnimatedSection className="mb-20">
           <h2 className="text-3xl font-bold text-white mb-3 text-center">Ribbon UI</h2>
           <p className="text-gray-400 text-center max-w-xl mx-auto mb-10">
-            Full custom Ribbon with Login, Insert, Update, and File groups.
+            Full custom Ribbon with General, Insert, Objects, Update, Audit, and Collaboration groups.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {ribbonGroups.map((group, i) => (
               <AnimatedSection key={group.name} delay={i * 0.08}>
                 <div className="glass-card rounded-xl p-5 h-full">
@@ -320,6 +336,33 @@ export default function WordPage() {
                 </AnimatePresence>
               </div>
             ))}
+          </div>
+        </AnimatedSection>
+
+        {/* Closed-Cycle Impact */}
+        <AnimatedSection className="mb-20">
+          <div className="glass-card rounded-3xl p-8 sm:p-10">
+            <div className="text-center mb-8">
+              <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Closed-Cycle Reduction</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2 mb-3">Write narrative once. Refresh numbers forever.</h2>
+              <p className="text-gray-400 max-w-2xl mx-auto text-sm">
+                Tagged tables, cells and formulas update in place after each adjustment. Reusable templates
+                and audit workflow mean a note written last period is reused and recertified — not rebuilt.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              {[
+                { title: 'No re-keying', desc: 'Disclosure figures pull from the same source as the statements.' },
+                { title: 'Auto-resized tables', desc: 'Tables grow or shrink to match the source range; margins re-apply on every update.' },
+                { title: 'Reusable notes', desc: 'Save blocks and templates; refresh data without rewriting structure.' },
+                { title: 'Review trail', desc: 'Tag pending, reminders and audit export keep reviewers in the loop.' },
+              ].map((item) => (
+                <div key={item.title} className="glass-light rounded-xl p-4">
+                  <h4 className="text-sm font-bold text-white mb-1.5">{item.title}</h4>
+                  <p className="text-xs text-gray-400 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </AnimatedSection>
 
