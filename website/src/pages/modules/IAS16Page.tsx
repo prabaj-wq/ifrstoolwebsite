@@ -23,7 +23,7 @@ const depreciationMethods = [
 ]
 
 const eventTypes = [
-  { type: 'RECOGNITION', desc: 'Asset initially recorded at cost', icon: GitCommit },
+  { type: 'ACQUISITION', desc: 'Asset initially recorded at cost', icon: GitCommit },
   { type: 'DEPRECIATION', desc: 'Periodic depreciation charge recognized', icon: RefreshCw },
   { type: 'REVALUATION', desc: 'Fair value adjustment with OCI surplus', icon: TrendingUp },
   { type: 'IMPAIRMENT', desc: 'Loss recognized when NBV exceeds recoverable amount', icon: AlertTriangle },
@@ -31,7 +31,6 @@ const eventTypes = [
   { type: 'COMPONENT_REPLACEMENT', desc: 'Individual component derecognized and replaced', icon: Layers },
   { type: 'TRANSFER', desc: 'Asset moved between classes or categories', icon: ArrowRight },
   { type: 'USEFUL_LIFE_CHANGE', desc: 'Revised estimate of remaining useful life', icon: Clock },
-  { type: 'MODEL_CHANGE', desc: 'Switch between cost and revaluation model', icon: Settings },
 ]
 
 const reports = [
@@ -84,7 +83,7 @@ export default function IAS16Page() {
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { val: '9', label: 'Event Types' },
+                  { val: '8', label: 'Event Types' },
                   { val: '3', label: 'Depreciation Methods' },
                   { val: '7+', label: 'Export Templates' },
                   { val: '2', label: 'Book Models' },

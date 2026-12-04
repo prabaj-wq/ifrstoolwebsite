@@ -39,7 +39,7 @@ const faqItems = [
   { q: 'When is full goodwill required?', a: 'IFRS 3 requires full goodwill when the acquirer achieves control. This includes business combinations where NCI is measured at fair value rather than proportionate share.' },
   { q: 'How is goodwill tested for impairment?', a: 'Goodwill is allocated to Cash Generating Units (CGUs) and tested at least annually. The recoverable amount is compared to the carrying value; any excess is recognized as an impairment loss.' },
   { q: 'Can goodwill be reversed after impairment?', a: 'No. Under IAS 36, impairment losses on goodwill cannot be reversed in subsequent periods, even if recoverable amount increases.' },
-  { q: 'Where is goodwill stored in the system?', a: 'goodwill_calculations stores acquisition details, net assets at fair value, consideration, and the resulting goodwill amount. goodwill_impairment stores CGU-level impairment test results.' },
+  { q: 'Where is goodwill stored in the system?', a: 'acquisition_details stores consideration, fair-value net assets, NCI at acquisition and calculated goodwill. goodwill_entries holds the per-period CGU rollforward. goodwill_impairments stores CGU-level impairment test results with valuation method, rates, projections and approval.' },
   { q: 'How does goodwill integrate with OSR events?', a: 'Ownership changes detected via the OSR can trigger goodwill remeasurement. Gain-on-bargain-purchase (negative goodwill) is recognized immediately in profit or loss.' },
 ]
 
@@ -165,12 +165,62 @@ export default function GoodwillPage() {
             </div>
           </div>
         </AnimatedSection>
+        {/* Goodwill Rollforward */}
         <AnimatedSection className="mb-20">
-          <h2 className="text-3xl font-bold text-white mb-4 text-center">Impairment Testing</h2>
+          <div className="glass-card rounded-3xl p-8 sm:p-10">
+            <span className="text-sm font-medium text-sea-400 uppercase tracking-wider">Goodwill Rollforward</span>
+            <h2 className="text-2xl font-bold text-white mt-2 mb-4">Opening to closing, by cash-generating unit</h2>
+            <p className="text-sm text-gray-400 leading-relaxed mb-6 max-w-2xl">
+              Every reporting period reconciles opening goodwill to closing through auditable movements,
+              per CGU, with a linked journal — nothing hidden in a spreadsheet tab.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+              {[
+                { l: 'Opening', d: 'Prior-period closing' },
+                { l: 'Additions', d: 'New acquisitions' },
+                { l: 'Impairments', d: 'Recognized losses' },
+                { l: 'Disposals', d: 'Derecognized on disposal' },
+                { l: 'FX', d: 'Translation adjustment' },
+                { l: 'Other', d: 'Adjustments' },
+                { l: 'Closing', d: 'Carrying amount' },
+              ].map((m) => (
+                <div key={m.l} className="glass-light rounded-xl p-3 text-center">
+                  <div className="text-sm font-bold text-white mb-1">{m.l}</div>
+                  <p className="text-[11px] text-gray-400 leading-relaxed">{m.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </AnimatedSection>
+
+        {/* Acquisition Inputs */}
+        <AnimatedSection className="mb-20">
+          <h2 className="text-3xl font-bold text-white mb-4 text-center">Acquisition Inputs</h2>
+          <p className="text-gray-400 text-center max-w-2xl mx-auto mb-10">
+            Goodwill is not typed in. It is derived from fair-value adjustments on a structured acquisition record.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            {[
+              'Consideration paid (and any contingent consideration)',
+              'Fair value of identifiable net assets acquired',
+              'Non-controlling interest at acquisition',
+              'Acquisition-related costs separated out',
+              'Fair-value adjustments to assets & liabilities',
+              'Bargain-purchase (negative goodwill) gain recognition',
+            ].map((item) => (
+              <div key={item} className="glass-card rounded-xl p-4 flex items-start gap-2 text-sm text-gray-300">
+                <CheckCircle2 className="w-4 h-4 text-sea-400 mt-0.5 flex-shrink-0" />{item}
+              </div>
+            ))}
+          </div>
+        </AnimatedSection>
+
+        <AnimatedSection className="mb-20">
+          <h2 className="text-3xl font-bold text-white mb-4 text-center">Impairment Methodology (IAS 36)</h2>
           <p className="text-gray-400 text-center max-w-xl mx-auto mb-10">
             Annual impairment testing with structured CGU allocation and loss recognition.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
             {impairmentSteps.map((step, i) => (
               <AnimatedSection key={step.label} delay={i * 0.08}>
                 <div className="flex items-center gap-3">
@@ -181,6 +231,22 @@ export default function GoodwillPage() {
                   {i < impairmentSteps.length - 1 && <ChevronRight className="w-5 h-5 text-sea-400/40 hidden sm:block" />}
                 </div>
               </AnimatedSection>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-5xl mx-auto">
+            {[
+              'Recoverable amount = higher of value in use and fair value less costs of disposal',
+              'CGU-level allocation of goodwill',
+              'Value in use: discounted cash flows with discount & growth rates',
+              'Multi-year projections with sensitivity analysis',
+              'Impairment loss reduces carrying amount; never reversed',
+              'Approval workflow before posting',
+              'Auditable journal generated',
+              'Loss disclosed in notes',
+            ].map((item) => (
+              <div key={item} className="glass-light rounded-xl p-3 text-xs text-gray-300 flex items-start gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-sea-400 mt-0.5 flex-shrink-0" />{item}
+              </div>
             ))}
           </div>
         </AnimatedSection>
@@ -213,7 +279,7 @@ export default function GoodwillPage() {
                   Goodwill data stored in purpose-built tables with full JSONB audit trails for auditor traceability.
                 </p>
                 <ul className="space-y-2 text-sm text-gray-400">
-                  {['Per-entity acquisition details', 'CGU-level impairment results', 'Full JSONB audit trail'].map((item) => (
+                  {['Per-entity acquisition details', 'CGU-level impairment results', 'Full auditable rollforward', 'Configurable posting accounts'].map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <CheckCircle2 className="w-4 h-4 text-sea-400 mt-0.5 flex-shrink-0" />{item}
                     </li>
@@ -226,9 +292,10 @@ export default function GoodwillPage() {
                 </h3>
                 <div className="space-y-3">
                   {[
-                    { name: 'goodwill_calculations', desc: 'Acquisition details, consideration, net assets, goodwill amount' },
-                    { name: 'goodwill_impairment', desc: 'CGU allocation, recoverable amount, impairment loss recognized' },
-                    { name: 'goodwill_settings', desc: 'Method selection (full/proportional), fair value policy, CGU hierarchy' },
+                    { name: 'acquisition_details', desc: 'Consideration paid, fair-value net assets, NCI at acquisition, acquisition costs, contingent consideration, goodwill calculated, bargain-purchase gain' },
+                    { name: 'goodwill_entries', desc: 'Per-period goodwill rollforward by CGU: opening, additions, impairments, disposals, FX translation, other adjustments, closing; linked journal' },
+                    { name: 'goodwill_impairments', desc: 'CGU impairment test: recoverable vs carrying, value-in-use / fair-value-less-costs, discount & growth rates, projections, sensitivity, approval' },
+                    { name: 'goodwill_settings', desc: 'Method selection (full/non-full), NCI inclusion, posting accounts, optional amortization policy' },
                   ].map((t) => (
                     <div key={t.name} className="bg-white/5 rounded-xl p-4">
                       <div className="text-sm font-mono text-sea-400 mb-1">{t.name}</div>
